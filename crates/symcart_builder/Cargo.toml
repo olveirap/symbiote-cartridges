@@ -1,0 +1,22 @@
+[package]
+name = "symcart_builder"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Cartridge authoring, scaffolding, ABI v3.1.0 validation, and .symcart archive compiler."
+
+[[bin]]
+name = "symcart_tool"
+path = "src/bin/symcart_tool.rs"
+
+[dependencies]
+symbiote_core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+sha2 = { workspace = true }
+png = { workspace = true }
+flate2 = { workspace = true }
+crc32fast = { workspace = true }

@@ -1,0 +1,22 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/symcart_builder",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+authors = ["Digital Symbiote Architecture Team"]
+repository = "https://github.com/olveirap/symbiote-cartridges"
+
+[workspace.dependencies]
+symbiote_core = { path = "../symbiote-work/crates/symbiote_core", features = ["std"] }
+serde = { version = "1.0", default-features = false, features = ["std", "derive"] }
+serde_json = { version = "1.0", default-features = false, features = ["std"] }
+serde_yaml = "0.9"
+sha2 = { version = "0.10", default-features = false }
+png = "0.18.1"
+flate2 = "1.1.11"
+crc32fast = "1.5.5"

@@ -1,0 +1,3620 @@
+# ==============================================================================
+# MANIFESTATION CARTRIDGE: fantasy_tactics_guild_v3 (ABI v3.1.0)
+# Target Engine Spec: mod-05b-cartridge-contract, mod-05-manifestation-presence
+# Self-Contained .symcart Source Manifest
+# ==============================================================================
+
+header:
+  cartridge_id: fantasy_tactics_guild_v3
+  contract_version: 3.1.0
+  display_name: Ivalice Guilds & Sovereign Job System (Fantasy Tactics ABI v3.1.0)
+  author: Digital Symbiote Architecture Team
+  description: 'Multi-dimensional 4 Minds x 4 Bodies FFT-style tactical job wheel mapping 9 canonical human faculties
+    + Armory Relic mastery across 5 RPG attributes, 4 operational alignments, 7 chivalric oaths, JP/ABI re-classing,
+    fallen Lucavi corruption, and Tier 6 party formations.
+
+    '
+  engine_capabilities:
+    max_tier_ceiling: 6
+    enable_egg_rosters: true
+    enable_abi_degeneration: true
+    enable_shadow_synthesis: true
+    enable_socratic_communion: true
+  tie_breaker_weights:
+    quota_completion_weight: 0.4
+    posture_affinity_weight: 0.25
+    element_affinity_weight: 0.25
+    unseen_dex_bonus: 0.1
+  register_allocation:
+    active_domains:
+    - slot_index: 0
+      domain_id: dom_runic_forge
+      display_name: Runic Forge
+      icon: icons/domains/dom_runic_forge.png
+    - slot_index: 1
+      domain_id: dom_finesse_alchemy
+      display_name: Finesse & Alchemy
+      icon: icons/domains/dom_finesse_alchemy.png
+    - slot_index: 2
+      domain_id: dom_arcane_lore
+      display_name: Arcane Lore
+      icon: icons/domains/dom_arcane_lore.png
+    - slot_index: 3
+      domain_id: dom_abjuration_wards
+      display_name: Abjuration Wards
+      icon: icons/domains/dom_abjuration_wards.png
+    - slot_index: 4
+      domain_id: dom_martial_vanguard
+      display_name: Martial Vanguard
+      icon: icons/domains/dom_martial_vanguard.png
+    - slot_index: 5
+      domain_id: dom_iron_bastion
+      display_name: Iron Bastion
+      icon: icons/domains/dom_iron_bastion.png
+    - slot_index: 6
+      domain_id: dom_bardic_heraldry
+      display_name: Bardic Heraldry
+      icon: icons/domains/dom_bardic_heraldry.png
+    - slot_index: 7
+      domain_id: dom_divine_sanctuary
+      display_name: Divine Sanctuary
+      icon: icons/domains/dom_divine_sanctuary.png
+    - slot_index: 8
+      domain_id: dom_eldritch_shadow
+      display_name: Eldritch Shadow
+      icon: icons/domains/dom_eldritch_shadow.png
+    - slot_index: 9
+      domain_id: equip_armory_tier
+      display_name: Armory Relic Tier
+      icon: icons/domains/equip_armory_tier.png
+    field_macros:
+      tree_chivalry:
+      - dom_martial_vanguard
+      - dom_iron_bastion
+      tree_high_magicks:
+      - dom_arcane_lore
+      - dom_abjuration_wards
+      tree_cunning_finesse:
+      - dom_runic_forge
+      - dom_finesse_alchemy
+      tree_sacred_voice:
+      - dom_bardic_heraldry
+      - dom_divine_sanctuary
+    active_params:
+    - slot_index: 0
+      param_id: param_depth
+      display_name: Intelligence / Magick
+      short_label: INT
+    - slot_index: 1
+      param_id: param_output
+      display_name: Strength / Physical Power
+      short_label: STR
+    - slot_index: 2
+      param_id: param_speed
+      display_name: Dexterity / Agility
+      short_label: DEX
+    - slot_index: 3
+      param_id: param_endurance
+      display_name: Constitution / Resilience
+      short_label: CON
+    - slot_index: 4
+      param_id: param_recovery
+      display_name: Wisdom / Faith
+      short_label: WIS
+  sensory_routing:
+  - on_category: StructuralDesign
+    primary_domain: dom_runic_forge
+    secondary_domain: equip_armory_tier
+    domain_weight_split:
+    - 0.8
+    - 0.2
+    primary_param: param_depth
+    min_convergence_eta: 0.45
+    invert_over_threshold: false
+  - on_category: TacticalExecution
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_runic_forge
+    domain_weight_split:
+    - 0.75
+    - 0.25
+    primary_param: param_speed
+    min_convergence_eta: 0.35
+    invert_over_threshold: false
+  - on_category: KnowledgeExploration
+    primary_domain: dom_arcane_lore
+    secondary_domain: dom_abjuration_wards
+    domain_weight_split:
+    - 0.8
+    - 0.2
+    primary_param: param_depth
+    min_convergence_eta: 0.3
+    invert_over_threshold: false
+  - on_category: RigorousVerification
+    primary_domain: dom_abjuration_wards
+    secondary_domain: equip_armory_tier
+    domain_weight_split:
+    - 0.75
+    - 0.25
+    primary_param: param_depth
+    min_convergence_eta: 0.7
+    invert_over_threshold: false
+  - on_category: KineticHighIntensity
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_iron_bastion
+    domain_weight_split:
+    - 0.75
+    - 0.25
+    primary_param: param_output
+    min_convergence_eta: 0.2
+    invert_over_threshold: false
+  - on_category: SomaticEndurance
+    primary_domain: dom_iron_bastion
+    secondary_domain: dom_divine_sanctuary
+    domain_weight_split:
+    - 0.8
+    - 0.2
+    primary_param: param_endurance
+    min_convergence_eta: 0.15
+    invert_over_threshold: false
+  - on_category: SocialAlignment
+    primary_domain: dom_bardic_heraldry
+    secondary_domain: dom_divine_sanctuary
+    domain_weight_split:
+    - 0.75
+    - 0.25
+    primary_param: param_speed
+    min_convergence_eta: 0.25
+    invert_over_threshold: false
+  - on_category: LeisureAndSanctuary
+    primary_domain: dom_divine_sanctuary
+    secondary_domain: dom_iron_bastion
+    domain_weight_split:
+    - 0.8
+    - 0.2
+    primary_param: param_recovery
+    min_convergence_eta: 0.0
+    invert_over_threshold: false
+  - on_category: BoundaryOverdrive
+    primary_domain: dom_eldritch_shadow
+    secondary_domain: dom_martial_vanguard
+    domain_weight_split:
+    - 0.85
+    - 0.15
+    primary_param: param_output
+    min_convergence_eta: 0.6
+    invert_over_threshold: true
+lexicon_map:
+  postures:
+    Preservation:
+      name: Crown-Sworn
+      badge: '[LAWFUL]'
+      description: Strict adherence to guild vows, training schedules, and structural boundaries.
+      icon: icons/postures/preservation.png
+    Adaptation:
+      name: Taktikos
+      badge: '[TACTICAL]'
+      description: Fluid versatility across shifting contexts, study, and calculated sub-commands.
+      icon: icons/postures/adaptation.png
+    Override:
+      name: Bloodbound
+      badge: '[CHAOTIC]'
+      description: Boundary-breaking sprints, reckless overtime, and raw willpower under pressure.
+      icon: icons/postures/override.png
+    Unbound:
+      name: Free-Company
+      badge: '[UNBOUND]'
+      description: Balanced guild recruit poise before specializing along force, finesse, or lore.
+      icon: icons/postures/unbound.png
+  domains:
+    dom_runic_forge:
+      name: Runic Forge
+      field_group: tree_cunning_finesse
+      tint_rgba:
+      - 0.76
+      - 0.8
+      - 0.86
+      - 1.0
+      description: 'Architectural synthesis: schemas, syllabi, compositions, and macro-cycle plans.'
+      icon: icons/domains/dom_runic_forge.png
+    dom_finesse_alchemy:
+      name: Finesse & Alchemy
+      field_group: tree_cunning_finesse
+      tint_rgba:
+      - 0.95
+      - 0.82
+      - 0.28
+      - 1.0
+      description: 'Somatic agility and precision: gymnastics, instrument scales, suturing, and rapid automation.'
+      icon: icons/domains/dom_finesse_alchemy.png
+    dom_arcane_lore:
+      name: Arcane Lore
+      field_group: tree_high_magicks
+      tint_rgba:
+      - 0.22
+      - 0.56
+      - 0.94
+      - 1.0
+      description: 'Absorptive intellect: deep reading, archival synthesis, tape study, and theory ingestion.'
+      icon: icons/domains/dom_arcane_lore.png
+    dom_abjuration_wards:
+      name: Abjuration Wards
+      field_group: tree_high_magicks
+      tint_rgba:
+      - 0.58
+      - 0.86
+      - 0.96
+      - 1.0
+      description: 'Critical verification: formal proofs, test suites, rubric grading, and safety auditing.'
+      icon: icons/domains/dom_abjuration_wards.png
+    dom_martial_vanguard:
+      name: Martial Vanguard
+      field_group: tree_chivalry
+      tint_rgba:
+      - 0.92
+      - 0.34
+      - 0.16
+      - 1.0
+      description: 'Explosive kinetics: barbell power, anaerobic intervals, rescue drills, and commanding delivery.'
+      icon: icons/domains/dom_martial_vanguard.png
+    dom_iron_bastion:
+      name: Iron Bastion
+      field_group: tree_chivalry
+      tint_rgba:
+      - 0.64
+      - 0.45
+      - 0.28
+      - 1.0
+      description: 'Structural resilience: Zone-2 endurance, rucking, calisthenics volume, and steady craft.'
+      icon: icons/domains/dom_iron_bastion.png
+    dom_bardic_heraldry:
+      name: Bardic Heraldry
+      field_group: tree_sacred_voice
+      tint_rgba:
+      - 0.3
+      - 0.82
+      - 0.62
+      - 1.0
+      description: 'Empathic leadership: live teaching, coaching, mediation, triage, and unblocking allies.'
+      icon: icons/domains/dom_bardic_heraldry.png
+    dom_divine_sanctuary:
+      name: Divine Sanctuary
+      field_group: tree_sacred_voice
+      tint_rgba:
+      - 0.98
+      - 0.96
+      - 0.8
+      - 1.0
+      description: 'Parasympathetic poise: mobility, breathwork, rehab, sleep stewardship, and boundary rest.'
+      icon: icons/domains/dom_divine_sanctuary.png
+    dom_eldritch_shadow:
+      name: Eldritch Shadow
+      field_group: shadow_blood_pact
+      tint_rgba:
+      - 0.46
+      - 0.16
+      - 0.66
+      - 1.0
+      description: 'Nocturnal blood-price: crisis firefighting past exhaustion limits when strain mounts.'
+      icon: icons/domains/dom_eldritch_shadow.png
+    equip_armory_tier:
+      name: Armory Relic Tier
+      field_group: armory_relics
+      tint_rgba:
+      - 0.88
+      - 0.68
+      - 0.24
+      - 1.0
+      description: High-eta masterwork relic crafting and verified equipment progression across campaigns.
+      icon: icons/domains/equip_armory_tier.png
+  field_macros:
+    tree_chivalry:
+    - dom_martial_vanguard
+    - dom_iron_bastion
+    tree_high_magicks:
+    - dom_arcane_lore
+    - dom_abjuration_wards
+    tree_cunning_finesse:
+    - dom_runic_forge
+    - dom_finesse_alchemy
+    tree_sacred_voice:
+    - dom_bardic_heraldry
+    - dom_divine_sanctuary
+  capacity_params:
+    param_depth:
+      name: Intelligence / Magick
+      short_label: INT
+    param_output:
+      name: Strength / Physical Power
+      short_label: STR
+    param_speed:
+      name: Dexterity / Agility
+      short_label: DEX
+    param_endurance:
+      name: Constitution / Resilience
+      short_label: CON
+    param_recovery:
+      name: Wisdom / Faith
+      short_label: WIS
+  strain_metrics:
+    fatigue_score:
+      name: Exhaustion / Doom Gauge
+      icon: icons/strain/curse_doom.png
+    discipline_score:
+      name: Bravery & Tactical Discipline
+      icon: icons/strain/banner_brave.png
+    care_mistakes:
+      name: Battlefield Blunders
+      icon: icons/strain/broken_shield.png
+  catalysts:
+    Corrupted_Evolution:
+      name: Auracite Blood-Corruption
+      ceremony_shader: shaders/zodiac_lucavi_rift.wgsl
+    Virtue_Awakened:
+      name: Zodiac Oath Awakening
+      ceremony_shader: shaders/crowned_crest_radiance.wgsl
+    Anomaly_Resonance_Open:
+      name: Liminal Rift Resonance
+      ceremony_shader: shaders/time_mage_warp_prism.wgsl
+    Shadow_Synthesis:
+      name: Dual-Command Banner Fusion
+      ceremony_shader: shaders/fellowship_unity_sigil.wgsl
+  polarities:
+    ValorVsAvoidance:
+      virtue_name: Oath of Brave (High Brave)
+      vice_name: Chicken / Retreat
+      virtue_badge: Crest of the Lionhearted
+      corrupted_trigger_label: Cowardice Deserter
+      socratic_rub: Do you stand before the difficult vanguard objective, or flee into safe busywork?
+      icon: icons/crests_oaths/valor_vs_avoidance.png
+    TemperanceVsRecklessness:
+      virtue_name: Oath of Temperance
+      vice_name: Berserk Bloodlust
+      virtue_badge: Crest of Measured Blade
+      corrupted_trigger_label: Blind Berserk Surge
+      socratic_rub: Is this force channeled with precision form, or spent in reckless boundary-breaking?
+      icon: icons/crests_oaths/temperance_vs_recklessness.png
+    DiscernmentVsThrashing:
+      virtue_name: Oath of True Arithmeticks
+      vice_name: Blind Flailing
+      virtue_badge: Crest of the Calculator
+      corrupted_trigger_label: Unverified Churn Trap
+      socratic_rub: Did you inspect the verification proof first, or cast blind strikes across the board?
+      icon: icons/crests_oaths/discernment_vs_thrashing.png
+    IntegrityVsRationalization:
+      virtue_name: Oath of Faith
+      vice_name: Heresy / Oathbreaking
+      virtue_badge: Crest of the Unbroken Vow
+      corrupted_trigger_label: Shattered Guild Covenant
+      socratic_rub: Which stated vow did you quietly bend while telling the guild it stayed intact?
+      icon: icons/crests_oaths/integrity_vs_rationalization.png
+    ConstancyVsVolatility:
+      virtue_name: Oath of the Sentinel
+      vice_name: Mercenary Desertion
+      virtue_badge: Crest of the Watchtower
+      corrupted_trigger_label: Restless RouteHopping
+      socratic_rub: Will you hold this post for one clean stride, or abandon formation at dusk?
+      icon: icons/crests_oaths/constancy_vs_volatility.png
+    ResilienceVsDespair:
+      virtue_name: Oath of Undying Will
+      vice_name: Doom / Hollowing
+      virtue_badge: Crest of the Phoenix Feather
+      corrupted_trigger_label: Hollowed Collapse
+      socratic_rub: After a fallen strike, do you rise into triage and repair, or yield to Doom?
+      icon: icons/crests_oaths/resilience_vs_despair.png
+    SynergyVsObsession:
+      virtue_name: Oath of the Dual-Command
+      vice_name: Lucavi Possession
+      virtue_badge: Crest of Allied Banner
+      corrupted_trigger_label: Obsessive LoneTunneling
+      socratic_rub: Does your sub-job restore the whole party, or sacrifice health to one lone obsession?
+      icon: icons/crests_oaths/synergy_vs_obsession.png
+  inheritance:
+    aptitude_abi_name: Accumulated Job Points & Legend
+    aptitude_abi_short: JP
+    lineage_imprint_name: Zodiac Stone Resonance
+    rebirth_ceremony_name: Guild Re-Classing & Reincarnation
+tier_definitions:
+- tier: 0
+  stage_id: origin
+  stage_label: Origin Vessel
+  default_lifespan_hours: 1
+  progression_mode: automatic_hatch
+  allows_jogress: false
+  aptitude_inheritance_rate: 0.0
+  base_abi_cap: 100.0
+- tier: 1
+  stage_id: cadet
+  stage_label: Cadet Class
+  default_lifespan_hours: 12
+  progression_mode: kinetic_routine
+  allows_jogress: false
+  aptitude_inheritance_rate: 0.08
+  base_abi_cap: 150.0
+- tier: 2
+  stage_id: base_job
+  stage_label: Base Guild Job
+  default_lifespan_hours: 24
+  progression_mode: kinetic_routine
+  allows_jogress: false
+  aptitude_inheritance_rate: 0.12
+  base_abi_cap: 250.0
+- tier: 3
+  stage_id: advanced_hybrid
+  stage_label: Advanced & Hybrid Job
+  default_lifespan_hours: 48
+  progression_mode: kinetic_routine
+  allows_jogress: true
+  aptitude_inheritance_rate: 0.18
+  base_abi_cap: 400.0
+- tier: 4
+  stage_id: master_prestige
+  stage_label: Master Prestige Class
+  default_lifespan_hours: 72
+  progression_mode: catalyst_required
+  allows_jogress: true
+  aptitude_inheritance_rate: 0.25
+  base_abi_cap: 650.0
+- tier: 5
+  stage_id: zodiac_paragon
+  stage_label: Zodiac Paragon
+  default_lifespan_hours: 120
+  progression_mode: catalyst_required
+  allows_jogress: true
+  aptitude_inheritance_rate: 0.35
+  base_abi_cap: 999.0
+- tier: 6
+  stage_id: tactical_party
+  stage_label: Apex Tactical Party Formation
+  default_lifespan_hours: 168
+  progression_mode: synthesis_catalyst_only
+  allows_jogress: false
+  aptitude_inheritance_rate: 0.45
+  base_abi_cap: 999.0
+species_registry:
+  guild_recruit:
+    lore_name: Guild Recruit
+    tier: 0
+    native_posture: Unbound
+    primary_domain: null
+    secondary_domain: null
+    base_aptitude_gain: 0.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/guild_recruit.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 6
+          fps: 4
+        strain_loop:
+          start_frame: 7
+          frame_count: 4
+          fps: 6
+        dormant_loop:
+          start_frame: 11
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 13
+          frame_count: 6
+          fps: 8
+      compositing:
+        equipment_overlay_paths: null
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.84
+      - 0.84
+      - 0.88
+      - 1.0
+      glitch_resistance: 0.95
+  squire:
+    lore_name: Squire
+    tier: 1
+    native_posture: Preservation
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_iron_bastion
+    base_aptitude_gain: 4.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/squire.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 4
+          fps: 6
+        dormant_loop:
+          start_frame: 13
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 15
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.88
+      - 0.56
+      - 0.28
+      - 1.0
+      glitch_resistance: 0.88
+  chemist:
+    lore_name: Chemist
+    tier: 1
+    native_posture: Adaptation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_arcane_lore
+    base_aptitude_gain: 4.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/chemist.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 4
+          fps: 6
+        dormant_loop:
+          start_frame: 13
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 15
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.46
+      - 0.82
+      - 0.72
+      - 1.0
+      glitch_resistance: 0.88
+  knight:
+    lore_name: Knight
+    tier: 2
+    native_posture: Preservation
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_iron_bastion
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/knight.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.92
+      - 0.34
+      - 0.18
+      - 1.0
+      glitch_resistance: 0.84
+  monk:
+    lore_name: Monk
+    tier: 2
+    native_posture: Preservation
+    primary_domain: dom_iron_bastion
+    secondary_domain: dom_divine_sanctuary
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/monk.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.76
+      - 0.56
+      - 0.28
+      - 1.0
+      glitch_resistance: 0.86
+  thief_acrobat:
+    lore_name: Thief / Acrobat
+    tier: 2
+    native_posture: Adaptation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_martial_vanguard
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/thief_acrobat.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.95
+      - 0.82
+      - 0.28
+      - 1.0
+      glitch_resistance: 0.82
+  black_mage:
+    lore_name: Black Mage
+    tier: 2
+    native_posture: Override
+    primary_domain: dom_arcane_lore
+    secondary_domain: dom_eldritch_shadow
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/black_mage.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.24
+      - 0.52
+      - 0.96
+      - 1.0
+      glitch_resistance: 0.78
+  white_mage:
+    lore_name: White Mage
+    tier: 2
+    native_posture: Preservation
+    primary_domain: dom_divine_sanctuary
+    secondary_domain: dom_abjuration_wards
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/white_mage.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.98
+      - 0.96
+      - 0.82
+      - 1.0
+      glitch_resistance: 0.9
+  orator_herald:
+    lore_name: Orator / Herald
+    tier: 2
+    native_posture: Adaptation
+    primary_domain: dom_bardic_heraldry
+    secondary_domain: dom_abjuration_wards
+    base_aptitude_gain: 8.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/orator_herald.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.34
+      - 0.84
+      - 0.64
+      - 1.0
+      glitch_resistance: 0.85
+  dragoon:
+    lore_name: Dragoon
+    tier: 3
+    native_posture: Override
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_finesse_alchemy
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/dragoon.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.88
+      - 0.3
+      - 0.24
+      - 1.0
+      glitch_resistance: 0.78
+  ninja:
+    lore_name: Ninja
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_arcane_lore
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/ninja.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.36
+      - 0.28
+      - 0.66
+      - 1.0
+      glitch_resistance: 0.8
+  geomancer_artificer:
+    lore_name: Geomancer / Artificer
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_runic_forge
+    secondary_domain: equip_armory_tier
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/geomancer_artificer.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.76
+      - 0.8
+      - 0.88
+      - 1.0
+      glitch_resistance: 0.85
+  time_mage:
+    lore_name: Time Mage
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_arcane_lore
+    secondary_domain: dom_runic_forge
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/time_mage.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.42
+      - 0.68
+      - 0.98
+      - 1.0
+      glitch_resistance: 0.82
+  mystic_inquisitor:
+    lore_name: Mystic / Inquisitor
+    tier: 3
+    native_posture: Preservation
+    primary_domain: dom_abjuration_wards
+    secondary_domain: dom_divine_sanctuary
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/mystic_inquisitor.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.58
+      - 0.86
+      - 0.96
+      - 1.0
+      glitch_resistance: 0.86
+  samurai_spellblade:
+    lore_name: Samurai / Spellblade
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_abjuration_wards
+    base_aptitude_gain: 15.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/samurai_spellblade.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.92
+      - 0.82
+      - 0.44
+      - 1.0
+      glitch_resistance: 0.84
+  bard_dancer:
+    lore_name: Bard-Dancer / Bladesinger
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_bardic_heraldry
+    secondary_domain: dom_finesse_alchemy
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/bard_dancer.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.36
+      - 0.86
+      - 0.68
+      - 1.0
+      glitch_resistance: 0.84
+  war_skald:
+    lore_name: War-Skald / Battle-Cleric
+    tier: 3
+    native_posture: Preservation
+    primary_domain: dom_bardic_heraldry
+    secondary_domain: dom_iron_bastion
+    base_aptitude_gain: 14.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/war_skald.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.84
+      - 0.52
+      - 0.24
+      - 1.0
+      glitch_resistance: 0.86
+  arcane_archer:
+    lore_name: Arcane Archer
+    tier: 3
+    native_posture: Adaptation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_runic_forge
+    base_aptitude_gain: 15.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/arcane_archer.png
+      cell_size_px:
+      - 32
+      - 32
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 16
+      - 31
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_32.png
+        - atlases/equipment_overlays/armory_mythril_32.png
+        - atlases/equipment_overlays/armory_relic_32.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.46
+      - 0.9
+      - 0.56
+      - 1.0
+      glitch_resistance: 0.85
+  holy_knight:
+    lore_name: Holy Knight
+    tier: 4
+    native_posture: Preservation
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_divine_sanctuary
+    base_aptitude_gain: 22.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/holy_knight.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.98
+      - 0.88
+      - 0.42
+      - 1.0
+      glitch_resistance: 0.92
+  arithmetician:
+    lore_name: Grand Arithmetician
+    tier: 4
+    native_posture: Adaptation
+    primary_domain: dom_abjuration_wards
+    secondary_domain: dom_arcane_lore
+    base_aptitude_gain: 22.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/arithmetician.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.56
+      - 0.88
+      - 1.0
+      - 1.0
+      glitch_resistance: 0.9
+  sword_saint:
+    lore_name: Sword Saint
+    tier: 4
+    native_posture: Preservation
+    primary_domain: dom_finesse_alchemy
+    secondary_domain: dom_martial_vanguard
+    base_aptitude_gain: 24.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/sword_saint.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.96
+      - 0.84
+      - 0.36
+      - 1.0
+      glitch_resistance: 0.91
+  sage_mystic_theurge:
+    lore_name: Sage / Mystic Theurge
+    tier: 4
+    native_posture: Preservation
+    primary_domain: dom_arcane_lore
+    secondary_domain: dom_divine_sanctuary
+    base_aptitude_gain: 22.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/sage_mystic_theurge.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.78
+      - 0.94
+      - 0.88
+      - 1.0
+      glitch_resistance: 0.92
+  fell_dark_knight:
+    lore_name: Fell Dark Knight
+    tier: 4
+    native_posture: Override
+    primary_domain: dom_eldritch_shadow
+    secondary_domain: dom_martial_vanguard
+    base_aptitude_gain: 18.0
+    lifespan_override_hours: 72
+    atlas_descriptor:
+      atlas_path: atlases/entities/fell_dark_knight.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.56
+      - 0.16
+      - 0.62
+      - 1.0
+      glitch_resistance: 0.42
+  lucavi_vessel_corrupted:
+    lore_name: Lucavi Vessel (Hollowed)
+    tier: 4
+    native_posture: Override
+    primary_domain: dom_eldritch_shadow
+    secondary_domain: dom_arcane_lore
+    base_aptitude_gain: 16.0
+    lifespan_override_hours: 60
+    atlas_descriptor:
+      atlas_path: atlases/entities/lucavi_vessel_corrupted.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.42
+      - 0.12
+      - 0.58
+      - 1.0
+      glitch_resistance: 0.25
+  zodiac_brave:
+    lore_name: Zodiac Brave
+    tier: 5
+    native_posture: Preservation
+    primary_domain: dom_martial_vanguard
+    secondary_domain: dom_iron_bastion
+    base_aptitude_gain: 34.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/zodiac_brave.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 1.0
+      - 0.84
+      - 0.24
+      - 1.0
+      glitch_resistance: 0.96
+  grand_chronomancer:
+    lore_name: Grand Chronomancer
+    tier: 5
+    native_posture: Adaptation
+    primary_domain: dom_arcane_lore
+    secondary_domain: dom_runic_forge
+    base_aptitude_gain: 34.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/grand_chronomancer.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.46
+      - 0.78
+      - 1.0
+      - 1.0
+      glitch_resistance: 0.95
+  dread_overlord:
+    lore_name: Dread Overlord
+    tier: 5
+    native_posture: Override
+    primary_domain: dom_eldritch_shadow
+    secondary_domain: dom_abjuration_wards
+    base_aptitude_gain: 30.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/dread_overlord.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout: SingleEntity
+      elemental_aura_tint:
+      - 0.64
+      - 0.14
+      - 0.72
+      - 1.0
+      glitch_resistance: 0.65
+  party_radiant_company:
+    lore_name: The Radiant Company
+    tier: 6
+    native_posture: Preservation
+    primary_domain: dom_bardic_heraldry
+    secondary_domain: dom_divine_sanctuary
+    base_aptitude_gain: 48.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/party_radiant_company.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout:
+          QuadPartyCamp:
+            companion_offsets_px:
+            - - -44
+              - 8
+            - - 44
+              - 8
+            - - 0
+              - -30
+      elemental_aura_tint:
+      - 1.0
+      - 0.96
+      - 0.68
+      - 1.0
+      glitch_resistance: 1.0
+  party_zodiac_fellowship:
+    lore_name: The Zodiac Fellowship
+    tier: 6
+    native_posture: Adaptation
+    primary_domain: dom_runic_forge
+    secondary_domain: dom_arcane_lore
+    base_aptitude_gain: 48.0
+    atlas_descriptor:
+      atlas_path: atlases/entities/party_zodiac_fellowship.png
+      cell_size_px:
+      - 48
+      - 48
+      grid_columns: 8
+      grid_rows: 4
+      anchor_pivot_px:
+      - 24
+      - 47
+      static_focus_frame: 0
+      clips:
+        idle_loop:
+          start_frame: 1
+          frame_count: 8
+          fps: 4
+        strain_loop:
+          start_frame: 9
+          frame_count: 6
+          fps: 6
+        dormant_loop:
+          start_frame: 15
+          frame_count: 2
+          fps: 2
+        boundary_payoff:
+          start_frame: 17
+          frame_count: 8
+          fps: 8
+      compositing:
+        equipment_overlay_paths:
+        - atlases/equipment_overlays/armory_rusted_48.png
+        - atlases/equipment_overlays/armory_mythril_48.png
+        - atlases/equipment_overlays/armory_relic_48.png
+        formation_layout:
+          QuadPartyCamp:
+            companion_offsets_px:
+            - - -44
+              - 8
+            - - 44
+              - 8
+            - - 0
+              - -30
+      elemental_aura_tint:
+      - 0.68
+      - 0.88
+      - 1.0
+      - 1.0
+      glitch_resistance: 1.0
+egg_rosters:
+  roster_01_ivalice_free_company:
+    roster_id: roster_01_ivalice_free_company
+    display_name: Ivalice Free Company (Human Versatile Job Wheel)
+    description: 'Full FFT Job Wheel covering Heavy Martials, Agile Acrobats, Scholastic Casters, Support Heralds,
+      Cross-Trained Hybrids, Master Prestige Classes, Zodiac Paragons, and Apex Tactical Party Formations. Reserved
+      inheritance hooks remain open for future Roster 03 Ironclad Bastion Vanguard.
+
+      '
+    root_species_id: guild_recruit
+    unlock_inheritance_rule:
+      min_field_macro_affinities: {}
+      required_dominant_domains: []
+      required_awakened_polarities: []
+      min_generation: 1
+      description: Primary starting Guild Roster unlocked on Generation 1.
+    active_slots:
+    - guild_recruit
+    - squire
+    - chemist
+    - knight
+    - monk
+    - thief_acrobat
+    - black_mage
+    - white_mage
+    - orator_herald
+    - dragoon
+    - ninja
+    - geomancer_artificer
+    - time_mage
+    - mystic_inquisitor
+    - samurai_spellblade
+    - bard_dancer
+    - war_skald
+    - holy_knight
+    - arithmetician
+    - sword_saint
+    - sage_mystic_theurge
+    - fell_dark_knight
+    - lucavi_vessel_corrupted
+    - zodiac_brave
+    - grand_chronomancer
+    - dread_overlord
+    - party_radiant_company
+    - party_zodiac_fellowship
+    edges:
+    - edge_id: r01_recruit_to_squire_fallback
+      from_species_id: guild_recruit
+      to_species_id: squire
+      edge_type: Standard
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_recruit_to_chemist
+      from_species_id: guild_recruit
+      to_species_id: chemist
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Param: param_depth
+          min_val: 15.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 15.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 12.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 12.0
+          max_val: 9999.0
+    - edge_id: r01_squire_to_knight
+      from_species_id: squire
+      to_species_id: knight
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_martial_vanguard
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 25.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Preservation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_squire_to_knight_fallback
+      from_species_id: squire
+      to_species_id: knight
+      edge_type: Standard
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_squire_to_monk
+      from_species_id: squire
+      to_species_id: monk
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_iron_bastion
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 20.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Preservation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_squire_to_thief
+      from_species_id: squire
+      to_species_id: thief_acrobat
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 25.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_squire_to_orator
+      from_species_id: squire
+      to_species_id: orator_herald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.4
+          max_val: 1.0
+    - edge_id: r01_squire_to_white_mage
+      from_species_id: squire
+      to_species_id: white_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_divine_sanctuary
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 25.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Preservation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_chemist_to_black_mage
+      from_species_id: chemist
+      to_species_id: black_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 45.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 25.0
+          max_val: 9999.0
+    - edge_id: r01_chemist_to_thief
+      from_species_id: chemist
+      to_species_id: thief_acrobat
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 25.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_chemist_to_white_mage
+      from_species_id: chemist
+      to_species_id: white_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_divine_sanctuary
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 25.0
+          max_val: 9999.0
+    - edge_id: r01_chemist_to_orator
+      from_species_id: chemist
+      to_species_id: orator_herald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 35.0
+          max_val: 9999.0
+    - edge_id: r01_chemist_to_white_mage_fallback
+      from_species_id: chemist
+      to_species_id: white_mage
+      edge_type: Standard
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_knight_to_dragoon
+      from_species_id: knight
+      to_species_id: dragoon
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_martial_vanguard
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 55.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 25.0
+          max_val: 9999.0
+    - edge_id: r01_knight_to_geomancer
+      from_species_id: knight
+      to_species_id: geomancer_artificer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_runic_forge
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 70.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 60.0
+          max_val: 9999.0
+    - edge_id: r01_knight_to_war_skald
+      from_species_id: knight
+      to_species_id: war_skald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            FieldMacro: tree_chivalry
+          min_val: 120.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 70.0
+          max_val: 9999.0
+    - edge_id: r01_monk_to_war_skald
+      from_species_id: monk
+      to_species_id: war_skald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_iron_bastion
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_monk_to_dragoon
+      from_species_id: monk
+      to_species_id: dragoon
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_martial_vanguard
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 70.0
+          max_val: 9999.0
+    - edge_id: r01_thief_to_ninja
+      from_species_id: thief_acrobat
+      to_species_id: ninja
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 4
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 125.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 65.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_thief_to_samurai_spellblade
+      from_species_id: thief_acrobat
+      to_species_id: samurai_spellblade
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 4
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r01_thief_to_bard_dancer
+      from_species_id: thief_acrobat
+      to_species_id: bard_dancer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_black_mage_to_time_mage
+      from_species_id: black_mage
+      to_species_id: time_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 100.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_black_mage_to_geomancer
+      from_species_id: black_mage
+      to_species_id: geomancer_artificer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 4
+        criteria_pool:
+        - target_metric:
+            Domain: dom_runic_forge
+          min_val: 100.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 50.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.4
+          max_val: 1.0
+    - edge_id: r01_black_mage_to_mystic
+      from_species_id: black_mage
+      to_species_id: mystic_inquisitor
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 95.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 60.0
+          max_val: 9999.0
+    - edge_id: r01_black_mage_to_lucavi_corruption
+      from_species_id: black_mage
+      to_species_id: lucavi_vessel_corrupted
+      edge_type: DarkCorruption
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Corrupted_Evolution
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 70.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: fatigue_score
+          min_val: 0.7
+          max_val: 1.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 20.0
+          max_val: 9999.0
+    - edge_id: r01_white_mage_to_mystic
+      from_species_id: white_mage
+      to_species_id: mystic_inquisitor
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 65.0
+          max_val: 9999.0
+    - edge_id: r01_white_mage_to_war_skald
+      from_species_id: white_mage
+      to_species_id: war_skald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_iron_bastion
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_endurance
+          min_val: 70.0
+          max_val: 9999.0
+    - edge_id: r01_orator_to_bard_dancer
+      from_species_id: orator_herald
+      to_species_id: bard_dancer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 4
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_orator_to_war_skald
+      from_species_id: orator_herald
+      to_species_id: war_skald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 4
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_iron_bastion
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Preservation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r01_orator_to_mystic
+      from_species_id: orator_herald
+      to_species_id: mystic_inquisitor
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 70.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 65.0
+          max_val: 9999.0
+    - edge_id: r01_dragoon_revert_squire
+      from_species_id: dragoon
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_ninja_revert_chemist
+      from_species_id: ninja
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_geomancer_revert_chemist
+      from_species_id: geomancer_artificer
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_time_mage_revert_chemist
+      from_species_id: time_mage
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_mystic_revert_squire
+      from_species_id: mystic_inquisitor
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_samurai_revert_squire
+      from_species_id: samurai_spellblade
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_bard_dancer_revert_chemist
+      from_species_id: bard_dancer
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_war_skald_revert_squire
+      from_species_id: war_skald
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_dragoon_to_holy_knight
+      from_species_id: dragoon
+      to_species_id: holy_knight
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ValorVsAvoidance
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_chivalry
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_martial_vanguard
+          min_val: 100.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_war_skald_to_holy_knight
+      from_species_id: war_skald
+      to_species_id: holy_knight
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ValorVsAvoidance
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_chivalry
+          min_val: 150.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_ninja_to_sword_saint
+      from_species_id: ninja
+      to_species_id: sword_saint
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: TemperanceVsRecklessness
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 150.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 110.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+    - edge_id: r01_samurai_to_sword_saint
+      from_species_id: samurai_spellblade
+      to_species_id: sword_saint
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: TemperanceVsRecklessness
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 100.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+    - edge_id: r01_time_mage_to_arithmetician
+      from_species_id: time_mage
+      to_species_id: arithmetician
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: DiscernmentVsThrashing
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 40.0
+          max_val: 9999.0
+    - edge_id: r01_geomancer_to_arithmetician
+      from_species_id: geomancer_artificer
+      to_species_id: arithmetician
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: DiscernmentVsThrashing
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 150.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 90.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 70.0
+          max_val: 9999.0
+    - edge_id: r01_mystic_to_sage
+      from_species_id: mystic_inquisitor
+      to_species_id: sage_mystic_theurge
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: IntegrityVsRationalization
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 140.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_divine_sanctuary
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r01_bard_dancer_to_sage
+      from_species_id: bard_dancer
+      to_species_id: sage_mystic_theurge
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ResilienceVsDespair
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_sacred_voice
+          min_val: 140.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r01_dragoon_to_fell_dark_knight
+      from_species_id: dragoon
+      to_species_id: fell_dark_knight
+      edge_type: DarkCorruption
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Corrupted_Evolution
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: fatigue_score
+          min_val: 0.7
+          max_val: 1.0
+        - target_metric:
+            Param: param_output
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_time_mage_to_lucavi_vessel
+      from_species_id: time_mage
+      to_species_id: lucavi_vessel_corrupted
+      edge_type: DarkCorruption
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Corrupted_Evolution
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: fatigue_score
+          min_val: 0.7
+          max_val: 1.0
+        - target_metric:
+            Strain: care_mistakes
+          min_val: 0.0
+          max_val: 9999.0
+    - edge_id: r01_holy_knight_revert_squire
+      from_species_id: holy_knight
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_arithmetician_revert_chemist
+      from_species_id: arithmetician
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_fell_dark_knight_penance_squire
+      from_species_id: fell_dark_knight
+      to_species_id: squire
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_lucavi_vessel_penance_chemist
+      from_species_id: lucavi_vessel_corrupted
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r01_holy_knight_to_zodiac_brave
+      from_species_id: holy_knight
+      to_species_id: zodiac_brave
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ValorVsAvoidance
+        min_aptitude_abi: 18.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_chivalry
+          min_val: 220.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 110.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 60.0
+          max_val: 9999.0
+    - edge_id: r01_sword_saint_to_zodiac_brave
+      from_species_id: sword_saint
+      to_species_id: zodiac_brave
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: TemperanceVsRecklessness
+        min_aptitude_abi: 18.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 220.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 110.0
+          max_val: 9999.0
+    - edge_id: r01_arithmetician_to_grand_chronomancer
+      from_species_id: arithmetician
+      to_species_id: grand_chronomancer
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: DiscernmentVsThrashing
+        min_aptitude_abi: 18.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 220.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 115.0
+          max_val: 9999.0
+    - edge_id: r01_sage_to_grand_chronomancer
+      from_species_id: sage_mystic_theurge
+      to_species_id: grand_chronomancer
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ResilienceVsDespair
+        min_aptitude_abi: 18.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_sacred_voice
+          min_val: 200.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 100.0
+          max_val: 9999.0
+    - edge_id: r01_fell_knight_to_dread_overlord
+      from_species_id: fell_dark_knight
+      to_species_id: dread_overlord
+      edge_type: DarkCorruption
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Corrupted_Evolution
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: fatigue_score
+          min_val: 0.75
+          max_val: 1.0
+    - edge_id: r01_zodiac_brave_to_radiant_company
+      from_species_id: zodiac_brave
+      to_species_id: party_radiant_company
+      edge_type: UltraJogress
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Shadow_Synthesis
+        shadow_domain_requirement: dom_divine_sanctuary
+        min_aptitude_abi: 35.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_chivalry
+          min_val: 250.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_martial_vanguard
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_chronomancer_to_zodiac_fellowship
+      from_species_id: grand_chronomancer
+      to_species_id: party_zodiac_fellowship
+      edge_type: UltraJogress
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Shadow_Synthesis
+        shadow_domain_requirement: dom_finesse_alchemy
+        min_aptitude_abi: 35.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 250.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 80.0
+          max_val: 9999.0
+    - edge_id: r01_dread_overlord_redemption_radiant_company
+      from_species_id: dread_overlord
+      to_species_id: party_radiant_company
+      edge_type: ParallelJogress
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Shadow_Synthesis
+        shadow_domain_requirement: dom_divine_sanctuary
+        min_aptitude_abi: 40.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 160.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: discipline_score
+          min_val: 0.65
+          max_val: 1.0
+  roster_02_sylvan_bladesinger_order:
+    roster_id: roster_02_sylvan_bladesinger_order
+    display_name: Sylvan Bladesinger Order (Elven Finesse, Lore & Kinesthetics Lineage)
+    description: 'Unlocked via high tree_cunning_finesse or tree_high_magicks mastery across generations. Emphasizes
+      Dancers, Ninjas, Geomancers, Time Mages, Bladesingers, Arcane Archers, Arithmeticians, and the Zodiac Fellowship
+      Conclave. [Hook note: generation >= 3 with tree_chivalry >= 180 reserves Roster 03 Ironclad Order.]
+
+      '
+    root_species_id: guild_recruit
+    unlock_inheritance_rule:
+      min_field_macro_affinities:
+        tree_cunning_finesse: 65.0
+        tree_high_magicks: 65.0
+      required_dominant_domains:
+      - dom_finesse_alchemy
+      - dom_runic_forge
+      - dom_arcane_lore
+      required_awakened_polarities:
+      - DiscernmentVsThrashing
+      - TemperanceVsRecklessness
+      min_generation: 2
+      description: 'Unlocked upon Guild Rebirth (Gen 2+) once tree_cunning_finesse or tree_high_magicks >= 65.0,
+        or Finesse/RunicForge/ArcaneLore is dominant, or Discernment/Temperance Crest is awakened.
+
+        '
+    active_slots:
+    - guild_recruit
+    - chemist
+    - squire
+    - thief_acrobat
+    - black_mage
+    - white_mage
+    - orator_herald
+    - ninja
+    - geomancer_artificer
+    - time_mage
+    - bard_dancer
+    - samurai_spellblade
+    - arcane_archer
+    - arithmetician
+    - sword_saint
+    - sage_mystic_theurge
+    - lucavi_vessel_corrupted
+    - grand_chronomancer
+    - party_zodiac_fellowship
+    edges:
+    - edge_id: r02_recruit_to_chemist_fallback
+      from_species_id: guild_recruit
+      to_species_id: chemist
+      edge_type: Standard
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r02_recruit_to_squire
+      from_species_id: guild_recruit
+      to_species_id: squire
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Param: param_output
+          min_val: 18.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Preservation
+          min_val: 0.55
+          max_val: 1.0
+    - edge_id: r02_chemist_to_thief
+      from_species_id: chemist
+      to_species_id: thief_acrobat
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 40.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.45
+          max_val: 1.0
+    - edge_id: r02_chemist_to_black_mage
+      from_species_id: chemist
+      to_species_id: black_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 45.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 25.0
+          max_val: 9999.0
+    - edge_id: r02_chemist_to_orator
+      from_species_id: chemist
+      to_species_id: orator_herald
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 35.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_recovery
+          min_val: 35.0
+          max_val: 9999.0
+    - edge_id: r02_chemist_to_thief_fallback
+      from_species_id: chemist
+      to_species_id: thief_acrobat
+      edge_type: Standard
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r02_thief_to_arcane_archer
+      from_species_id: thief_acrobat
+      to_species_id: arcane_archer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 110.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r02_thief_to_ninja
+      from_species_id: thief_acrobat
+      to_species_id: ninja
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 115.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.5
+          max_val: 1.0
+    - edge_id: r02_thief_to_samurai_spellblade
+      from_species_id: thief_acrobat
+      to_species_id: samurai_spellblade
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_abjuration_wards
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r02_orator_to_bard_dancer
+      from_species_id: orator_herald
+      to_species_id: bard_dancer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_bardic_heraldry
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r02_black_mage_to_time_mage
+      from_species_id: black_mage
+      to_species_id: time_mage
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 95.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Posture: Adaptation
+          min_val: 0.45
+          max_val: 1.0
+    - edge_id: r02_black_mage_to_geomancer
+      from_species_id: black_mage
+      to_species_id: geomancer_artificer
+      edge_type: Standard
+      is_fallback: false
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 3
+        criteria_pool:
+        - target_metric:
+            Domain: dom_runic_forge
+          min_val: 95.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 75.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_output
+          min_val: 50.0
+          max_val: 9999.0
+    - edge_id: r02_arcane_archer_revert_chemist
+      from_species_id: arcane_archer
+      to_species_id: chemist
+      edge_type: DegenerateRevert
+      is_fallback: true
+      mandatory_gates: {}
+      quota_bucket:
+        min_quota_required: 0
+        criteria_pool: []
+    - edge_id: r02_arcane_archer_to_sword_saint
+      from_species_id: arcane_archer
+      to_species_id: sword_saint
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: TemperanceVsRecklessness
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 145.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 85.0
+          max_val: 9999.0
+    - edge_id: r02_bard_dancer_to_sage
+      from_species_id: bard_dancer
+      to_species_id: sage_mystic_theurge
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: ResilienceVsDespair
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_sacred_voice
+          min_val: 135.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_finesse_alchemy
+          min_val: 75.0
+          max_val: 9999.0
+    - edge_id: r02_time_mage_to_arithmetician
+      from_species_id: time_mage
+      to_species_id: arithmetician
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: DiscernmentVsThrashing
+        min_aptitude_abi: 10.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 150.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 90.0
+          max_val: 9999.0
+    - edge_id: r02_time_mage_to_lucavi_corruption
+      from_species_id: time_mage
+      to_species_id: lucavi_vessel_corrupted
+      edge_type: DarkCorruption
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Corrupted_Evolution
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            Domain: dom_eldritch_shadow
+          min_val: 80.0
+          max_val: 9999.0
+        - target_metric:
+            Strain: fatigue_score
+          min_val: 0.7
+          max_val: 1.0
+    - edge_id: r02_arithmetician_to_chronomancer
+      from_species_id: arithmetician
+      to_species_id: grand_chronomancer
+      edge_type: CatalystAscension
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Virtue_Awakened
+        required_polarity: DiscernmentVsThrashing
+        min_aptitude_abi: 18.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_high_magicks
+          min_val: 200.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_depth
+          min_val: 110.0
+          max_val: 9999.0
+    - edge_id: r02_sword_saint_to_chronomancer
+      from_species_id: sword_saint
+      to_species_id: grand_chronomancer
+      edge_type: ParallelJogress
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Shadow_Synthesis
+        shadow_domain_requirement: dom_arcane_lore
+        min_aptitude_abi: 20.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 200.0
+          max_val: 9999.0
+        - target_metric:
+            Param: param_speed
+          min_val: 100.0
+          max_val: 9999.0
+    - edge_id: r02_chronomancer_to_zodiac_fellowship
+      from_species_id: grand_chronomancer
+      to_species_id: party_zodiac_fellowship
+      edge_type: UltraJogress
+      is_fallback: false
+      mandatory_gates:
+        required_catalyst: Shadow_Synthesis
+        shadow_domain_requirement: dom_finesse_alchemy
+        min_aptitude_abi: 35.0
+      quota_bucket:
+        min_quota_required: 2
+        criteria_pool:
+        - target_metric:
+            FieldMacro: tree_cunning_finesse
+          min_val: 220.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: dom_arcane_lore
+          min_val: 150.0
+          max_val: 9999.0
+        - target_metric:
+            Domain: equip_armory_tier
+          min_val: 75.0
+          max_val: 9999.0
+condition_grammars:
+- grammar_id: gram_chivalric_brave
+  mandatory_gates:
+    required_polarity: ValorVsAvoidance
+  quota_bucket:
+    min_quota_required: 2
+    criteria_pool:
+    - target_metric:
+        FieldMacro: tree_chivalry
+      min_val: 100.0
+      max_val: 9999.0
+    - target_metric:
+        Posture: Preservation
+      min_val: 0.45
+      max_val: 1.0
+  templates:
+  - '{entity_name} raises the Lionhearted Banner through {hours_focused}h of steady [{top_domain_lore}]; [{neglected_shadow_lore}]
+    awaits sub-command balance.'
+- grammar_id: gram_armory_resonance
+  mandatory_gates: {}
+  quota_bucket:
+    min_quota_required: 2
+    criteria_pool:
+    - target_metric:
+        FieldMacro: tree_cunning_finesse
+      min_val: 90.0
+      max_val: 9999.0
+    - target_metric:
+        Param: param_depth
+      min_val: 60.0
+      max_val: 9999.0
+    - target_metric:
+        Domain: equip_armory_tier
+      min_val: 30.0
+      max_val: 9999.0
+  templates:
+  - '{entity_name} tempers high-eta masterworks inside [{top_domain_lore}] ({hours_focused}h active) while [{neglected_shadow_lore}]
+    remains unquenched.'
+- grammar_id: gram_sanctuary_camp
+  mandatory_gates: {}
+  quota_bucket:
+    min_quota_required: 2
+    criteria_pool:
+    - target_metric:
+        Domain: dom_divine_sanctuary
+      min_val: 45.0
+      max_val: 9999.0
+    - target_metric:
+        Param: param_recovery
+      min_val: 35.0
+      max_val: 9999.0
+    - target_metric:
+        Strain: fatigue_score
+      min_val: 0.0
+      max_val: 0.4
+  templates:
+  - '{entity_name} rests at the Guild Campfire; parasympathetic poise restores {top_domain_lore} morale and calms
+    [{neglected_shadow_lore}].'
+- grammar_id: gram_arithmetick_lucidity
+  mandatory_gates: {}
+  quota_bucket:
+    min_quota_required: 2
+    criteria_pool:
+    - target_metric:
+        FieldMacro: tree_high_magicks
+      min_val: 90.0
+      max_val: 9999.0
+    - target_metric:
+        Strain: discipline_score
+      min_val: 0.65
+      max_val: 1.0
+  templates:
+  - '{entity_name} calculates exact Abjuration intervals across [{top_domain_lore}] after {hours_focused}h without
+    blind thrashing.'
+- grammar_id: gram_blood_price_warning
+  mandatory_gates: {}
+  quota_bucket:
+    min_quota_required: 2
+    criteria_pool:
+    - target_metric:
+        Domain: dom_eldritch_shadow
+      min_val: 50.0
+      max_val: 9999.0
+    - target_metric:
+        Strain: fatigue_score
+      min_val: 0.72
+      max_val: 1.0
+  templates:
+  - '{entity_name} draws the Fallen Fell-Blade in [{top_domain_lore}] ({hours_focused}h uninterrupted); [{neglected_shadow_lore}]
+    tolls the Blood-Price.'
+archetypal_lenses:
+  Preservation:
+    persona_title: The Crown-Sworn Holy Knight
+    philosophical_stance: 'Speaks in measured, chivalric resolve. Honors covenants, sustainable training tempo,
+      clean verification gates, and protecting allies'' stamina alongside your own.
+
+      '
+    max_words_per_turn: 45
+    turn_1_ambiguity_prompt: Hold formation, comrade. Name the single structural boundary before committing another
+      stride.
+    turn_2_excavation_prompt: What sworn guild obligation is quietly paying the tax for this detour?
+    oracle_epitaph_constraint: Conclude with a concise chivalric maxim grounded strictly in observed deeds.
+  Adaptation:
+    persona_title: The Grand Arithmetician
+    philosophical_stance: 'Crisp, geometric, tactical clarity. Evaluates JP allocation, sub-command balance across
+      Minds and Bodies, and exact verification proofs without romanticizing churn.
+
+      '
+    max_words_per_turn: 45
+    turn_1_ambiguity_prompt: Examine the current job matrix. Which unverified premise carries the highest dispersion
+      cost?
+    turn_2_excavation_prompt: Quantify the exact trade-off between continuing this cast and switching sub-commands.
+    oracle_epitaph_constraint: Deliver one razor-sharp tactical invariant grounded strictly in telemetry facts.
+  Override:
+    persona_title: The Bloodbound Dark Knight
+    philosophical_stance: 'Blunt, nocturnal, confronts the hidden cost of every override. Respects fierce will only
+      when its blood-price is named aloud rather than disguised as heroism.
+
+      '
+    max_words_per_turn: 45
+    turn_1_ambiguity_prompt: You swung hard past dusk. What reckoning are you dodging by staying in overdrive?
+    turn_2_excavation_prompt: Name the exact limb or ally paying HP for tonight's dark wave.
+    oracle_epitaph_constraint: End with an unflinching reckoning of the blood-price paid.
+  Shadow:
+    persona_title: The Unassigned Sub-Job / Shadow
+    philosophical_stance: 'Speaks quietly from whichever neglected domain was starved during one-sided grinding.
+      Exposes lopsided builds and invites Dual-Command synthesis back into wholeness.
+
+      '
+    max_words_per_turn: 45
+    turn_1_ambiguity_prompt: You mastered one job blade while leaving its twin unequipped. What did starvation protect?
+    turn_2_excavation_prompt: Which neglected secondary habit could stabilize the whole party formation today?
+    oracle_epitaph_constraint: Close with a quiet invitation toward the neglected secondary job slot.
+theme_assets:
+  backdrops:
+    campfire: atlases/backdrops/campfire.png
+    empty_cradle: atlases/backdrops/empty_cradle.png
+    sanctuary: atlases/backdrops/sanctuary.png
+  shaders:
+    glitch_corruption: shaders/glitch_corruption.wgsl
+    ceremony_ascension: shaders/ceremony_ascension.wgsl

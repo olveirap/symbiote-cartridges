@@ -1,0 +1,530 @@
+{
+  "contract_version": "3.1.0",
+  "total_uncompressed_bytes": 722895,
+  "entries": {
+    "atlases/backdrops/campfire.png": {
+      "sha256_hex": "58dd1bb294a86292b63fce1a4f642c48f598a077a0c1c5aae373b517e66c64db",
+      "byte_len": 712,
+      "dimensions_px": [
+        128,
+        96
+      ]
+    },
+    "atlases/backdrops/empty_cradle.png": {
+      "sha256_hex": "32e9014f6bbd41de16cb603fe6f821b1092b60cf4fd9762b535b3ee149fa0bb2",
+      "byte_len": 940,
+      "dimensions_px": [
+        128,
+        96
+      ]
+    },
+    "atlases/backdrops/sanctuary.png": {
+      "sha256_hex": "c78db9e6eaf3c85d980408914b96043d9ed15dd9b7389ae8dac37bb02e240c5d",
+      "byte_len": 1275,
+      "dimensions_px": [
+        128,
+        96
+      ]
+    },
+    "atlases/entities/arcane_archer.png": {
+      "sha256_hex": "72b2b1df2a8def7edbbfb81fbf7518f2c504ffd010f401a3c0f1f55c0d36ec1b",
+      "byte_len": 10602,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/arithmetician.png": {
+      "sha256_hex": "3de0c2b390b5eb2e9b12433670166c9f339604b51b9016a70423d53010df9736",
+      "byte_len": 20362,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/bard_dancer.png": {
+      "sha256_hex": "847fd9e2d71328c70942c1a1431520857f99fea857a925925ed1d303f6389805",
+      "byte_len": 12435,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/black_mage.png": {
+      "sha256_hex": "33dd42e1814a3784522392eadc7ae0fa60a1f27969b2b3e7c85dd109a91645b4",
+      "byte_len": 15776,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/chemist.png": {
+      "sha256_hex": "72463866738e911025f1f84f91ba42634b6e7a0111625968f47f40d4b98ef73b",
+      "byte_len": 10896,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/dragoon.png": {
+      "sha256_hex": "614105e0721ef4edd746b7f3e56e24f3d1171fcc8042d6d9cbbba3c980aa3c17",
+      "byte_len": 11241,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/dread_overlord.png": {
+      "sha256_hex": "01c7cb0c214cc1adffbac0753f9db571f9ca51b8a353d14e1ad3fb09eccba054",
+      "byte_len": 32879,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/fell_dark_knight.png": {
+      "sha256_hex": "9a94e518f273cb576b0cca996594ecf70ea1a81ff48c5e553fc4917c0d624648",
+      "byte_len": 24406,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/geomancer_artificer.png": {
+      "sha256_hex": "7ba40bf0454896850bb758fce60fee7cdd2e8092b69a5795fd381ad3c0019fb9",
+      "byte_len": 11159,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/grand_chronomancer.png": {
+      "sha256_hex": "453a888861e44bb210bba287f0f50aac01460923484f12cc696fcd11e2499828",
+      "byte_len": 28251,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/guild_recruit.png": {
+      "sha256_hex": "16ab2f2203dd92d9c696e0fa290a878b3ae69fa3397b4214e7c5943a95af797a",
+      "byte_len": 9437,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/holy_knight.png": {
+      "sha256_hex": "7b298f08d03c3332d27bc2c7dc04007390b016768ff92987d1d77a88fea1c2e3",
+      "byte_len": 22918,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/knight.png": {
+      "sha256_hex": "d2d19610c8c7acf0c7690f47275e5b5953622c4ce114dd8dba272f2f01073cc1",
+      "byte_len": 15361,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/lucavi_vessel_corrupted.png": {
+      "sha256_hex": "75ea725a486507e9e1015c83b7f078b48d7a078f4d30317144316c839880643c",
+      "byte_len": 26080,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/monk.png": {
+      "sha256_hex": "7bfc8a960af19b34ce3eb4d5683e83b4939eab9e2eb3a7f1cc54a4be904392d7",
+      "byte_len": 16892,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/mystic_inquisitor.png": {
+      "sha256_hex": "af674bc888cfcc9e8226197197bf7099d6cd1ae1019c41c88a797da757f954a9",
+      "byte_len": 10806,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/ninja.png": {
+      "sha256_hex": "a853eaa0e2c3323f5af53adfd2b868156c86846af2feb8a438a564a0a2b564ea",
+      "byte_len": 10367,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/orator_herald.png": {
+      "sha256_hex": "e8c4d76e822239202551f4060bcf1cef2be469f3fdb34dd4adcc0af7b8920bee",
+      "byte_len": 16235,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/party_radiant_company.png": {
+      "sha256_hex": "711ae8771fbf9812f673254c3770f4cf90d51f05983cbf7844fb5d5afa98e9e5",
+      "byte_len": 31172,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/party_zodiac_fellowship.png": {
+      "sha256_hex": "a96f8583b601855d5a06b90b8e9fbf82b8eb1e62eaf0fab189006063e4ac5fd5",
+      "byte_len": 27238,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/sage_mystic_theurge.png": {
+      "sha256_hex": "2ae66884237560d2040043b7abc3461eec17dbc8979a9af3d86eb09685453934",
+      "byte_len": 22595,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/samurai_spellblade.png": {
+      "sha256_hex": "8e1030d4741b447bde7d46bf0a8511e388292b4f29b2975fdf63a8034e82aae2",
+      "byte_len": 10611,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/squire.png": {
+      "sha256_hex": "1cef48bc80117a1676669921a234b50593279fd63dcdc62c157e8f864fadafae",
+      "byte_len": 12088,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/sword_saint.png": {
+      "sha256_hex": "375f8a5d12698925eeaeedd78d58cde9bf65eaa25d07ce506445b0206b35ed28",
+      "byte_len": 20500,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/entities/thief_acrobat.png": {
+      "sha256_hex": "2df8890ef186aa72237aaa8870c27077b981f5016c82e347c4022fbbe9332789",
+      "byte_len": 14017,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/time_mage.png": {
+      "sha256_hex": "da70bb440bfbfa3fe85c442c46b8dbb6404fe473b517c46c1fbc0dc120afec84",
+      "byte_len": 11722,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/war_skald.png": {
+      "sha256_hex": "b43694cc81e90d7f73588dbb03a2c83b8a92a11e771131083b235737242fc1a0",
+      "byte_len": 12235,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/white_mage.png": {
+      "sha256_hex": "495eaa72b11ba4c311c177d7dd9592c73a1a998b1afde8da45f9453cd43ddd90",
+      "byte_len": 12032,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/entities/zodiac_brave.png": {
+      "sha256_hex": "034fdcd7afee80aa2e5499ca0c12f929758f4a0b432b8d16ead530e3edb1ee4c",
+      "byte_len": 28295,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/equipment_overlays/armory_mythril_32.png": {
+      "sha256_hex": "d823ea3e2bfbe193689469991fb0ca4be257eba323b42cb2f3bb2bc12ef97f53",
+      "byte_len": 7915,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/equipment_overlays/armory_mythril_48.png": {
+      "sha256_hex": "03ab7e98843525abddeec77f871df894bb4f64677e7902953db3e11130594c15",
+      "byte_len": 13187,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/equipment_overlays/armory_relic_32.png": {
+      "sha256_hex": "22e7adaa67c4e5e40f9419d19365d58707554378bea3a6a5ef74522757636338",
+      "byte_len": 11649,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/equipment_overlays/armory_relic_48.png": {
+      "sha256_hex": "e4c99b7302fd3c1161eb45989ff84cc79294d4724104288f5f5cfb1191167277",
+      "byte_len": 20041,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "atlases/equipment_overlays/armory_rusted_32.png": {
+      "sha256_hex": "bd0e0e465f8e24403deff31a8958ac8e0a4293fc1869f5262e7f1a31d4eefe97",
+      "byte_len": 8667,
+      "dimensions_px": [
+        256,
+        128
+      ]
+    },
+    "atlases/equipment_overlays/armory_rusted_48.png": {
+      "sha256_hex": "de7eb5eba3610122e018c7a851359f7c244dfa6b8a14ce29e0a42f51ad7fa44d",
+      "byte_len": 14353,
+      "dimensions_px": [
+        384,
+        192
+      ]
+    },
+    "icons/crests_oaths/constancy_vs_volatility.png": {
+      "sha256_hex": "9999d39ccdf8373eab6853a34fe353ca21c1e4d9301eec816ef78f3d7b37c5c2",
+      "byte_len": 951,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/discernment_vs_thrashing.png": {
+      "sha256_hex": "1c8844b6c3f1c1ced62107a2211bb9d89e918fb8cd96e4b050fa28c85a142c65",
+      "byte_len": 973,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/integrity_vs_rationalization.png": {
+      "sha256_hex": "2967aefc104340f41acbda4f5420853e8d104bd5424a7c0e9efe1864d2a49e32",
+      "byte_len": 929,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/resilience_vs_despair.png": {
+      "sha256_hex": "eabca9e6efec18c54a3bf958c8d94f917f916235be526df2a90afbc9f4fa433f",
+      "byte_len": 865,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/synergy_vs_obsession.png": {
+      "sha256_hex": "3fc89722ee4115ecb3383ea7d3f8365011b84709edf27c2856ba981dde2855f6",
+      "byte_len": 989,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/temperance_vs_recklessness.png": {
+      "sha256_hex": "d14669628be10205f844e869eec1a750080507f2bb4c378ed2b55ae415cba287",
+      "byte_len": 1021,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/crests_oaths/valor_vs_avoidance.png": {
+      "sha256_hex": "44b0719e7948ede71f01bad1f0c2f48a1d54a5f9c142c7525be8a34a8a4a4247",
+      "byte_len": 1018,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_abjuration_wards.png": {
+      "sha256_hex": "c38d9c4077b95e5d1947fd82a69e2c4f3a2c3a25dc83573569fd0db8749595fc",
+      "byte_len": 1013,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_arcane_lore.png": {
+      "sha256_hex": "8e74542233af18877625b10ea11f2fbc33dfb50fb3d8378bf2e7fcccd6f73b81",
+      "byte_len": 1041,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_bardic_heraldry.png": {
+      "sha256_hex": "4e2a97992ea74c687e6e957286b6e02c13c8a03522eda9a446f9127ae90b8517",
+      "byte_len": 1064,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_divine_sanctuary.png": {
+      "sha256_hex": "be325cca0840f600d000c96772425d368ab0f076a7f5bc70bdcd4bf78c55664d",
+      "byte_len": 765,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_eldritch_shadow.png": {
+      "sha256_hex": "654d6b1759c4201932005ef597e1b4febaacbe6ce5d76563cb9fee948291810d",
+      "byte_len": 1072,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_finesse_alchemy.png": {
+      "sha256_hex": "012996b0b108482def380ef88e519103f53548f2f4cd71e061a1e91c7a8147b6",
+      "byte_len": 1009,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_iron_bastion.png": {
+      "sha256_hex": "24c702328cd5dbb9c1541a0a82a1136bbc2152601ccb002daa1883e7507a4598",
+      "byte_len": 1089,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_martial_vanguard.png": {
+      "sha256_hex": "7acd41cad661edb53236ba8ff5e3f419161a2eca91ee7c47d60a39fc8782c553",
+      "byte_len": 1065,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/dom_runic_forge.png": {
+      "sha256_hex": "bc15b2f2af5338f2229ee6c70bc946712cc25527e48e6f061375fe3a46e5e6d6",
+      "byte_len": 1066,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/domains/equip_armory_tier.png": {
+      "sha256_hex": "2315d2589988e779f14b85e9ebb1aad67743014ded93324a3cbef3ae86cdf7fe",
+      "byte_len": 1086,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/postures/adaptation.png": {
+      "sha256_hex": "acb96f27df1bb07272d8e255005bb3d28042bd7536910b98a574f07a836292bd",
+      "byte_len": 982,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/postures/override.png": {
+      "sha256_hex": "70d6f7f22e7d9fc64d017747104755ece762654b9850ca1c5449cb004d33131d",
+      "byte_len": 936,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/postures/preservation.png": {
+      "sha256_hex": "6f42c5a631db41b567c0b27efa8516af302bafbf0b2f483a2df61134ffdf4c63",
+      "byte_len": 1029,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/postures/unbound.png": {
+      "sha256_hex": "7762f8df862051ec0a1d51e411c363d5400b4234e9ce859f320779a2bf594713",
+      "byte_len": 1009,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/strain/banner_brave.png": {
+      "sha256_hex": "50de9a7687cd1bc3d3da1fe2641593309c298c2927009a29620e85a6e56929db",
+      "byte_len": 1051,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/strain/broken_shield.png": {
+      "sha256_hex": "234fff3381ce6e50b1a8a0e31109ca3d13f73160e034b088760b1c314cfac224",
+      "byte_len": 1057,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "icons/strain/curse_doom.png": {
+      "sha256_hex": "e7d99e2c752ba425f7f7331e7686a3e4e63d1c6a0f4ea1f5189af501dc04b8de",
+      "byte_len": 1056,
+      "dimensions_px": [
+        24,
+        24
+      ]
+    },
+    "manifest.yaml": {
+      "sha256_hex": "3757bfd083579fe4ae62c6535c01e7fa6ed69486c98eb9d49db0652acf1fac52",
+      "byte_len": 106577
+    },
+    "shaders/ceremony_ascension.wgsl": {
+      "sha256_hex": "0e1ebb48f48c3234ea81e1dc40aab2f3d487ccc2a1668fe8247ba1addea95b57",
+      "byte_len": 802
+    },
+    "shaders/crowned_crest_radiance.wgsl": {
+      "sha256_hex": "56e69485a21f37f178f4964dc327b1a8295721f104f02442318bedb2aef85495",
+      "byte_len": 806
+    },
+    "shaders/fellowship_unity_sigil.wgsl": {
+      "sha256_hex": "24fe7d27c07b8f3c611503d48dade742343b161f271c54a3bd521625ee82dc24",
+      "byte_len": 800
+    },
+    "shaders/glitch_corruption.wgsl": {
+      "sha256_hex": "5b2061dfd6eb303df299368562b4617504b6d6072b9b55c2e682e864e750389d",
+      "byte_len": 811
+    },
+    "shaders/time_mage_warp_prism.wgsl": {
+      "sha256_hex": "d18bffd47f725224087eee4ce91f4e91db4bfec2f9b1628f24cb940a6b35dae2",
+      "byte_len": 809
+    },
+    "shaders/zodiac_lucavi_rift.wgsl": {
+      "sha256_hex": "727afe1818633905561c056e75bd0b2a784c8c661b8321a770f89bc686b12459",
+      "byte_len": 807
+    }
+  }
+}
