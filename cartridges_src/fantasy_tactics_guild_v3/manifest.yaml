@@ -353,6 +353,9 @@ lexicon_map:
       name: Zodiac Oath Awakening
       ceremony_shader: shaders/crowned_crest_radiance.wgsl
     Anomaly_Resonance_Open:
+      name: Liminal Rift Resonance (Reflection Window Open)
+      ceremony_shader: shaders/time_mage_warp_prism.wgsl
+    Anomaly_Resonance_Resolved:
       name: Liminal Rift Resonance
       ceremony_shader: shaders/time_mage_warp_prism.wgsl
     Shadow_Synthesis:

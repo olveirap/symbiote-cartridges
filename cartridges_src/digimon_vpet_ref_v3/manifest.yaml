@@ -385,6 +385,9 @@ lexicon_map:
       name: Crest Awakening (Warp / Matrix Evolution)
       ceremony_shader: shaders/crest_pillar_light.wgsl
     Anomaly_Resonance_Open:
+      name: Digivice Resonance (Reflection Window Open)
+      ceremony_shader: shaders/digisoul_aura.wgsl
+    Anomaly_Resonance_Resolved:
       name: Digivice Resonance (Blast Evolution)
       ceremony_shader: shaders/digisoul_aura.wgsl
     Shadow_Synthesis:
@@ -1978,7 +1981,7 @@ egg_rosters:
       edge_type: CatalystAscension
       is_fallback: false
       mandatory_gates:
-        required_catalyst: Anomaly_Resonance_Open
+        required_catalyst: Anomaly_Resonance_Resolved
       quota_bucket:
         min_quota_required: 1
         criteria_pool:
@@ -2492,7 +2495,7 @@ egg_rosters:
       edge_type: CatalystAscension
       is_fallback: false
       mandatory_gates:
-        required_catalyst: Anomaly_Resonance_Open
+        required_catalyst: Anomaly_Resonance_Resolved
         min_aptitude_abi: 35.0
       quota_bucket:
         min_quota_required: 2
@@ -2849,7 +2852,7 @@ egg_rosters:
       edge_type: CatalystAscension
       is_fallback: false
       mandatory_gates:
-        required_catalyst: Anomaly_Resonance_Open
+        required_catalyst: Anomaly_Resonance_Resolved
         min_aptitude_abi: 35.0
       quota_bucket:
         min_quota_required: 2

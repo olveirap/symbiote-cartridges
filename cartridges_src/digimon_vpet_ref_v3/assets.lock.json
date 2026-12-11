@@ -1,6 +1,6 @@
 {
   "contract_version": "3.1.0",
-  "total_uncompressed_bytes": 571371,
+  "total_uncompressed_bytes": 571524,
   "entries": {
     "atlases/backdrops/campfire.png": {
       "sha256_hex": "58dd1bb294a86292b63fce1a4f642c48f598a077a0c1c5aae373b517e66c64db",
@@ -411,8 +411,8 @@
       ]
     },
     "manifest.yaml": {
-      "sha256_hex": "5eecdba318b25d5bd76ee132cedd084ceafc737fcb4125ad4e89f1e97db8a29b",
-      "byte_len": 87121
+      "sha256_hex": "909d728b90453d4d7fff9d09a88f6faafbb8ff8ba2c9a937550cc15a3da83737",
+      "byte_len": 87274
     },
     "shaders/ceremony_ascension.wgsl": {
       "sha256_hex": "0e1ebb48f48c3234ea81e1dc40aab2f3d487ccc2a1668fe8247ba1addea95b57",
