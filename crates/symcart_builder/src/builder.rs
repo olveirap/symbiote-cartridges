@@ -2,7 +2,7 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-use symbiote_core::{
+use symcart_abi::{
     AssetManifestLock, BehavioralPolarity, CartridgeError, DeclaredAssetKind,
     ManifestationCartridge, PostureAxis, MAX_CARTRIDGE_UNCOMPRESSED_BYTES,
 };
@@ -31,8 +31,8 @@ impl CartridgeBuilder {
     /// for any missing files so cartridges can be compiled and visually debugged immediately.
     pub fn scaffold_missing_assets(src_dir: &Path) -> Result<BuildReport, CartridgeError> {
         let manifest_path = src_dir.join("manifest.yaml");
-        let raw_yaml =
-            fs::read_to_string(&manifest_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+        let raw_yaml = fs::read_to_string(&manifest_path)
+            .map_err(|e| CartridgeError::IoError(e.to_string()))?;
         let cartridge = CartridgeLoader::from_yaml_str(&raw_yaml)?;
 
         let declared = cartridge.declared_assets();
@@ -50,7 +50,12 @@ impl CartridgeBuilder {
                 fs::create_dir_all(parent).map_err(|e| CartridgeError::IoError(e.to_string()))?;
             }
 
-            let bytes = synthesize_asset_bytes(&cartridge, asset_ref.kind, &norm_path, asset_ref.species_id.as_deref())?;
+            let bytes = synthesize_asset_bytes(
+                &cartridge,
+                asset_ref.kind,
+                &norm_path,
+                asset_ref.species_id.as_deref(),
+            )?;
             fs::write(&target_path, bytes).map_err(|e| CartridgeError::IoError(e.to_string()))?;
             created_files.push(norm_path);
         }
@@ -66,7 +71,53 @@ impl CartridgeBuilder {
     /// Runs full ABI v3.1.0 validation, verifies PNG cell dimensions and frame bounds,
     /// computes SHA-256 digests (`assets.lock.json`), and packages `<src_dir>` deterministically
     /// into `<out_file>.symcart`.
-    pub fn compile_symcart(src_dir: &Path, out_file: &Path) -> Result<AssetManifestLock, CartridgeError> {
+    pub fn compile_symcart(
+        src_dir: &Path,
+        out_file: &Path,
+    ) -> Result<AssetManifestLock, CartridgeError> {
+        let (lock, lock_bytes, zip_bytes) = Self::prepare_symcart_bytes(src_dir)?;
+        fs::write(src_dir.join("assets.lock.json"), &lock_bytes)
+            .map_err(|e| CartridgeError::IoError(e.to_string()))?;
+
+        if let Some(parent) = out_file.parent() {
+            if !parent.as_os_str().is_empty() {
+                fs::create_dir_all(parent).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+            }
+        }
+        fs::write(out_file, zip_bytes).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+
+        Ok(lock)
+    }
+
+    /// Validates declarative asset purity (allowlisting only `manifest.yaml`, `assets.lock.json`,
+    /// `*.png`, and `*.wgsl`) and checks that compiled lock and `.symcart` bytes match `src_dir`
+    /// and `out_file` deterministically without mutating disk.
+    pub fn check_symcart_determinism(
+        src_dir: &Path,
+        out_file: &Path,
+    ) -> Result<AssetManifestLock, CartridgeError> {
+        let (lock, lock_bytes, zip_bytes) = Self::prepare_symcart_bytes(src_dir)?;
+        let existing_lock = fs::read(src_dir.join("assets.lock.json"))
+            .map_err(|e| CartridgeError::IoError(e.to_string()))?;
+        if existing_lock != lock_bytes {
+            return Err(CartridgeError::InvalidAssetLock(
+                "assets.lock.json is out of date with source assets; rebuild cartridge".to_string(),
+            ));
+        }
+        let existing_zip =
+            fs::read(out_file).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+        if existing_zip != zip_bytes {
+            return Err(CartridgeError::InvalidArchive(format!(
+                "Compiled archive '{}' does not match deterministic build output",
+                out_file.display()
+            )));
+        }
+        Ok(lock)
+    }
+
+    fn prepare_symcart_bytes(
+        src_dir: &Path,
+    ) -> Result<(AssetManifestLock, Vec<u8>, Vec<u8>), CartridgeError> {
         let manifest_path = src_dir.join("manifest.yaml");
         let manifest_bytes =
             fs::read(&manifest_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
@@ -76,15 +127,16 @@ impl CartridgeBuilder {
         let cartridge = CartridgeLoader::from_yaml_str(raw_yaml)?;
 
         let mut source_files = collect_directory_files(src_dir)?;
+        enforce_cartridge_purity(&source_files)?;
         source_files.remove("assets.lock.json");
         if !source_files.contains_key("manifest.yaml") {
             source_files.insert("manifest.yaml".to_string(), manifest_bytes);
         }
 
-        // Verify declared assets/dimensions and build the SHA-256 lockfile in a single PNG pass.
         let (decoded_atlases, extra_png_dims) =
             verify_bundle_assets(&cartridge, &source_files, None)?;
-        let lock = build_in_memory_lock(&cartridge, &source_files, &decoded_atlases, &extra_png_dims)?;
+        let lock =
+            build_in_memory_lock(&cartridge, &source_files, &decoded_atlases, &extra_png_dims)?;
 
         let mut lock_json = serde_json::to_string_pretty(&lock)
             .map_err(|e| CartridgeError::InvalidAssetLock(e.to_string()))?;
@@ -101,21 +153,10 @@ impl CartridgeBuilder {
             });
         }
 
-        fs::write(src_dir.join("assets.lock.json"), &lock_bytes)
-            .map_err(|e| CartridgeError::IoError(e.to_string()))?;
-
         let mut archive_entries = source_files;
-        archive_entries.insert("assets.lock.json".to_string(), lock_bytes);
+        archive_entries.insert("assets.lock.json".to_string(), lock_bytes.clone());
         let zip_bytes = write_deterministic_symcart_zip(&archive_entries)?;
-
-        if let Some(parent) = out_file.parent() {
-            if !parent.as_os_str().is_empty() {
-                fs::create_dir_all(parent).map_err(|e| CartridgeError::IoError(e.to_string()))?;
-            }
-        }
-        fs::write(out_file, zip_bytes).map_err(|e| CartridgeError::IoError(e.to_string()))?;
-
-        Ok(lock)
+        Ok((lock, lock_bytes, zip_bytes))
     }
 
     /// Extracts a compiled `.symcart` bundle back into an editable source directory after verifying
@@ -134,6 +175,27 @@ impl CartridgeBuilder {
         }
         Ok(())
     }
+}
+
+pub(crate) fn is_allowed_cartridge_entry(rel_path: &str) -> bool {
+    let lower = rel_path.to_ascii_lowercase();
+    lower == "manifest.yaml"
+        || lower == "assets.lock.json"
+        || lower.ends_with(".png")
+        || lower.ends_with(".wgsl")
+}
+
+pub(crate) fn enforce_cartridge_purity(
+    files: &BTreeMap<String, Vec<u8>>,
+) -> Result<(), CartridgeError> {
+    for path in files.keys() {
+        if !is_allowed_cartridge_entry(path) {
+            return Err(CartridgeError::InvalidArchive(format!(
+                "Disallowed non-declarative file '{path}' in cartridge bundle"
+            )));
+        }
+    }
+    Ok(())
 }
 
 pub(crate) fn collect_directory_files(
@@ -181,6 +243,11 @@ pub(crate) fn collect_directory_files(
                     });
                 }
                 let data = fs::read(&path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+                if !is_allowed_cartridge_entry(&norm) {
+                    return Err(CartridgeError::InvalidArchive(format!(
+                        "Disallowed non-declarative file '{norm}' in cartridge source (only manifest.yaml, assets.lock.json, *.png, *.wgsl permitted)"
+                    )));
+                }
                 files.insert(norm, data);
             }
         }
@@ -214,8 +281,9 @@ pub(crate) fn synthesize_asset_bytes(
         DeclaredAssetKind::EquipmentOverlay => {
             let (width, height, cell_size, tier_idx) =
                 resolve_overlay_geometry(cartridge, norm_path, species_id);
-            let buf =
-                ProceduralAtlasGenerator::generate_overlay_atlas(tier_idx, width, height, cell_size);
+            let buf = ProceduralAtlasGenerator::generate_overlay_atlas(
+                tier_idx, width, height, cell_size,
+            );
             encode_png_rgba8(buf.width, buf.height, &buf.rgba)
         }
         DeclaredAssetKind::Icon => {
@@ -235,7 +303,7 @@ pub(crate) fn synthesize_asset_bytes(
 
 pub(crate) fn resolve_species_tint(
     cartridge: &ManifestationCartridge,
-    species: &symbiote_core::Species,
+    species: &symcart_abi::Species,
 ) -> [f32; 4] {
     if let Some(ref dom) = species.primary_domain {
         if let Some(lex) = cartridge.lexicon_map.domains.get(dom) {
@@ -311,7 +379,8 @@ fn resolve_icon_tint(cartridge: &ManifestationCartridge, norm_path: &str) -> [f3
             };
         }
     }
-    if norm_path.contains("strain") || norm_path.contains("sweat") || norm_path.contains("mistake") {
+    if norm_path.contains("strain") || norm_path.contains("sweat") || norm_path.contains("mistake")
+    {
         return [0.94, 0.44, 0.24, 1.0];
     }
     [0.72, 0.80, 0.90, 1.0]

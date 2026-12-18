@@ -10,7 +10,7 @@ fn print_usage() {
          USAGE:\n\
            symcart_tool init-assets <src_dir>\n\
            symcart_tool validate <src_dir_or_symcart>\n\
-           symcart_tool build <src_dir> -o <out.symcart>\n\
+           symcart_tool build <src_dir> [-o <out.symcart>] [--check]\n\
            symcart_tool unpack <in.symcart> -o <dest_dir>\n"
     );
 }
@@ -109,25 +109,58 @@ fn run(args: &[String]) -> Result<(), String> {
                 .get(2)
                 .map(PathBuf::from)
                 .ok_or_else(|| "Missing <src_dir> for build".to_string())?;
-            let out_file = match parse_output_arg(args, 3)? {
+            let mut check_only = false;
+            let mut parsed_out = None;
+            let mut i = 3;
+            while i < args.len() {
+                match args[i].as_str() {
+                    "--check" => {
+                        check_only = true;
+                        i += 1;
+                    }
+                    "-o" | "--output" => {
+                        let Some(val) = args.get(i + 1) else {
+                            return Err(format!("Missing value after '{}'", args[i]));
+                        };
+                        parsed_out = Some(PathBuf::from(val));
+                        i += 2;
+                    }
+                    other => return Err(format!("Unexpected argument '{other}'")),
+                }
+            }
+            let out_file = match parsed_out {
                 Some(path) => path,
                 None => {
                     let stem = src_dir
                         .file_name()
                         .and_then(|s| s.to_str())
-                        .ok_or_else(|| "Cannot infer output filename; pass -o <out.symcart>".to_string())?;
+                        .ok_or_else(|| {
+                            "Cannot infer output filename; pass -o <out.symcart>".to_string()
+                        })?;
                     Path::new("cartridges").join(format!("{stem}.symcart"))
                 }
             };
-            let lock = CartridgeBuilder::compile_symcart(&src_dir, &out_file)
-                .map_err(|e| format!("build failed: {e:?}"))?;
-            println!(
-                "Built '{}' ({} locked entries, {} bytes uncompressed, ABI {}).",
-                out_file.display(),
-                lock.entries.len(),
-                lock.total_uncompressed_bytes,
-                lock.contract_version
-            );
+            if check_only {
+                let lock = CartridgeBuilder::check_symcart_determinism(&src_dir, &out_file)
+                    .map_err(|e| format!("build --check failed: {e:?}"))?;
+                println!(
+                    "Determinism OK '{}' ({} locked entries, {} bytes uncompressed, ABI {}).",
+                    out_file.display(),
+                    lock.entries.len(),
+                    lock.total_uncompressed_bytes,
+                    lock.contract_version
+                );
+            } else {
+                let lock = CartridgeBuilder::compile_symcart(&src_dir, &out_file)
+                    .map_err(|e| format!("build failed: {e:?}"))?;
+                println!(
+                    "Built '{}' ({} locked entries, {} bytes uncompressed, ABI {}).",
+                    out_file.display(),
+                    lock.entries.len(),
+                    lock.total_uncompressed_bytes,
+                    lock.contract_version
+                );
+            }
             Ok(())
         }
         "unpack" => {

@@ -2,6 +2,7 @@
 name = "symcart_builder"
 version.workspace = true
 edition.workspace = true
+rust-version.workspace = true
 license.workspace = true
 authors.workspace = true
 repository.workspace = true
@@ -12,9 +13,9 @@ name = "symcart_tool"
 path = "src/bin/symcart_tool.rs"
 
 [dependencies]
-symbiote_core = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
+symcart_abi = { workspace = true, features = ["std"] }
+serde = { workspace = true, features = ["std", "derive"] }
+serde_json = { workspace = true, features = ["std"] }
 serde_yaml = { workspace = true }
 sha2 = { workspace = true }
 png = { workspace = true }

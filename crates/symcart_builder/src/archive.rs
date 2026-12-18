@@ -5,7 +5,7 @@ use std::path::{Component, Path};
 use flate2::read::DeflateDecoder;
 use flate2::write::DeflateEncoder;
 use flate2::Compression;
-use symbiote_core::{CartridgeError, MAX_CARTRIDGE_UNCOMPRESSED_BYTES};
+use symcart_abi::{CartridgeError, MAX_CARTRIDGE_UNCOMPRESSED_BYTES};
 
 const LOCAL_FILE_HEADER_SIG: u32 = 0x0403_4b50;
 const CENTRAL_DIR_HEADER_SIG: u32 = 0x0201_4b50;
@@ -238,10 +238,7 @@ pub(crate) fn read_symcart_zip_raw(
             "Multi-disk .symcart archives are not supported".to_string(),
         ));
     }
-    if cd_offset == u32::MAX as usize
-        || cd_size == u32::MAX as usize
-        || total_entries == u16::MAX
-    {
+    if cd_offset == u32::MAX as usize || cd_size == u32::MAX as usize || total_entries == u16::MAX {
         return Err(CartridgeError::InvalidArchive(
             "Zip64 extensions are not permitted for .symcart bundles".to_string(),
         ));
@@ -280,9 +277,7 @@ pub(crate) fn read_symcart_zip_raw(
         let comment_len = read_u16(archive_bytes, cursor + 32)? as usize;
         let local_offset = read_u32(archive_bytes, cursor + 42)?;
 
-        if compressed_size == u32::MAX
-            || uncompressed_size == u32::MAX
-            || local_offset == u32::MAX
+        if compressed_size == u32::MAX || uncompressed_size == u32::MAX || local_offset == u32::MAX
         {
             return Err(CartridgeError::InvalidArchive(
                 "Zip64 entry markers are not permitted".to_string(),
@@ -295,7 +290,9 @@ pub(crate) fn read_symcart_zip_raw(
             .and_then(|v| v.checked_add(extra_len))
             .and_then(|v| v.checked_add(comment_len))
             .ok_or_else(|| {
-                CartridgeError::InvalidArchive("Central directory entry length overflow".to_string())
+                CartridgeError::InvalidArchive(
+                    "Central directory entry length overflow".to_string(),
+                )
             })?;
         if next_cursor > cd_end {
             return Err(CartridgeError::InvalidArchive(
@@ -368,7 +365,8 @@ pub(crate) fn read_symcart_zip_raw(
         }
 
         let compressed_slice = &archive_bytes[data_start..data_end];
-        let remaining_budget = MAX_CARTRIDGE_UNCOMPRESSED_BYTES.saturating_sub(actual_total_uncompressed);
+        let remaining_budget =
+            MAX_CARTRIDGE_UNCOMPRESSED_BYTES.saturating_sub(actual_total_uncompressed);
 
         let data = match rec.method {
             METHOD_STORED => {
@@ -391,9 +389,9 @@ pub(crate) fn read_symcart_zip_raw(
                 let mut buf = Vec::with_capacity(
                     (rec.uncompressed_size as usize).min(remaining_budget as usize),
                 );
-                decoder
-                    .read_to_end(&mut buf)
-                    .map_err(|e| CartridgeError::InvalidArchive(format!("DEFLATE error on '{name}': {e}")))?;
+                decoder.read_to_end(&mut buf).map_err(|e| {
+                    CartridgeError::InvalidArchive(format!("DEFLATE error on '{name}': {e}"))
+                })?;
                 if (buf.len() as u64) > remaining_budget {
                     return Err(CartridgeError::ArchiveSizeExceeded {
                         total_bytes: actual_total_uncompressed + buf.len() as u64,

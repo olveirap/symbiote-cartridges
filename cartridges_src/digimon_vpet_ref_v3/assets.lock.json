@@ -1,6 +1,6 @@
 {
   "contract_version": "3.1.0",
-  "total_uncompressed_bytes": 571524,
+  "total_uncompressed_bytes": 568364,
   "entries": {
     "atlases/backdrops/campfire.png": {
       "sha256_hex": "58dd1bb294a86292b63fce1a4f642c48f598a077a0c1c5aae373b517e66c64db",
@@ -411,32 +411,32 @@
       ]
     },
     "manifest.yaml": {
-      "sha256_hex": "909d728b90453d4d7fff9d09a88f6faafbb8ff8ba2c9a937550cc15a3da83737",
-      "byte_len": 87274
+      "sha256_hex": "d3afbc993b9234bdbb76d10b49049d699060670333a57058289d0fa8e09eb3fe",
+      "byte_len": 84252
     },
     "shaders/ceremony_ascension.wgsl": {
-      "sha256_hex": "0e1ebb48f48c3234ea81e1dc40aab2f3d487ccc2a1668fe8247ba1addea95b57",
-      "byte_len": 802
+      "sha256_hex": "09e19a8ac3aea7416748fc66ed2fd80cabc0675b521bad84ee3fe439c4c09d63",
+      "byte_len": 779
     },
     "shaders/crest_pillar_light.wgsl": {
-      "sha256_hex": "4503469f4ffbe026d371fb8b787b783ccaa88a40bd0fcecafdc3a56df5ad6509",
-      "byte_len": 802
+      "sha256_hex": "eae2b1916aa55a108dfbd9e96d514ba8b3527c70176310be2c636527cd350648",
+      "byte_len": 779
     },
     "shaders/dark_data_corruption.wgsl": {
-      "sha256_hex": "26e5119e5f647a3a58f46fa23de5c97ee99ddb96ec8a179d791179426fd1e313",
-      "byte_len": 814
+      "sha256_hex": "56a62f1d6154c1cdb10a45193c1fe948d6be6138f3606bb04c0cddbd4b654014",
+      "byte_len": 791
     },
     "shaders/digisoul_aura.wgsl": {
-      "sha256_hex": "f26f9942d703eff4db894039f99e6ad9eddf220e6f4e9f73ae18a94ed04b4d86",
-      "byte_len": 802
+      "sha256_hex": "e1e2cce696885fcd4733430e07bcc5f49acb980e00e83be1cb719b7ef4f29108",
+      "byte_len": 779
     },
     "shaders/dna_helix_merge.wgsl": {
-      "sha256_hex": "b3917ca9457b28b919b9d53d8545f127fc69571ce84170d45bbba96681cda006",
-      "byte_len": 793
+      "sha256_hex": "0cce5a8c35adca9bce5fcfc21187f17ace4c13629d4e9aba5bc6deb9461de91c",
+      "byte_len": 770
     },
     "shaders/glitch_corruption.wgsl": {
-      "sha256_hex": "5b2061dfd6eb303df299368562b4617504b6d6072b9b55c2e682e864e750389d",
-      "byte_len": 811
+      "sha256_hex": "9077132d284ca899e55c5757b8a3b83d1d0133b7b501b947100e562400c4168c",
+      "byte_len": 788
     }
   }
 }

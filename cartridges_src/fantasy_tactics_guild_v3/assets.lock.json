@@ -1,6 +1,6 @@
 {
   "contract_version": "3.1.0",
-  "total_uncompressed_bytes": 723047,
+  "total_uncompressed_bytes": 719286,
   "entries": {
     "atlases/backdrops/campfire.png": {
       "sha256_hex": "58dd1bb294a86292b63fce1a4f642c48f598a077a0c1c5aae373b517e66c64db",
@@ -499,32 +499,32 @@
       ]
     },
     "manifest.yaml": {
-      "sha256_hex": "7acbf9a7828626ae366f670402bee013061e65970e6bf53babf4a4145c9485eb",
-      "byte_len": 106729
+      "sha256_hex": "daaf62bbafc3d01964f2b65ccc62b8b0f711d8a042e52840d94a9c06aa9ca684",
+      "byte_len": 103106
     },
     "shaders/ceremony_ascension.wgsl": {
-      "sha256_hex": "0e1ebb48f48c3234ea81e1dc40aab2f3d487ccc2a1668fe8247ba1addea95b57",
-      "byte_len": 802
+      "sha256_hex": "09e19a8ac3aea7416748fc66ed2fd80cabc0675b521bad84ee3fe439c4c09d63",
+      "byte_len": 779
     },
     "shaders/crowned_crest_radiance.wgsl": {
-      "sha256_hex": "56e69485a21f37f178f4964dc327b1a8295721f104f02442318bedb2aef85495",
-      "byte_len": 806
+      "sha256_hex": "57c1ae138b6a1e9ad9d65de1afd874d44ed61ff66614d456113712c3c709406a",
+      "byte_len": 783
     },
     "shaders/fellowship_unity_sigil.wgsl": {
-      "sha256_hex": "24fe7d27c07b8f3c611503d48dade742343b161f271c54a3bd521625ee82dc24",
-      "byte_len": 800
+      "sha256_hex": "76b8472926d0dfb79bd4a111c6db349b4195356278d0ef21008f8850ba075692",
+      "byte_len": 777
     },
     "shaders/glitch_corruption.wgsl": {
-      "sha256_hex": "5b2061dfd6eb303df299368562b4617504b6d6072b9b55c2e682e864e750389d",
-      "byte_len": 811
+      "sha256_hex": "9077132d284ca899e55c5757b8a3b83d1d0133b7b501b947100e562400c4168c",
+      "byte_len": 788
     },
     "shaders/time_mage_warp_prism.wgsl": {
-      "sha256_hex": "d18bffd47f725224087eee4ce91f4e91db4bfec2f9b1628f24cb940a6b35dae2",
-      "byte_len": 809
+      "sha256_hex": "3c256bcca2b903d53c08e064a54974645fa043c1de8563e605b1b227d947ac9a",
+      "byte_len": 786
     },
     "shaders/zodiac_lucavi_rift.wgsl": {
-      "sha256_hex": "727afe1818633905561c056e75bd0b2a784c8c661b8321a770f89bc686b12459",
-      "byte_len": 807
+      "sha256_hex": "bdf91237d5d4fd9c37705609d45474d19b9442a34b811197b1dc7d6c85115b38",
+      "byte_len": 784
     }
   }
 }
