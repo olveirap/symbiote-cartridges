@@ -6,6 +6,7 @@ SRC_ROOT="$REPO_ROOT/cartridges_src"
 OUT_ROOT="$REPO_ROOT/cartridges"
 SCAFFOLD_MISSING=0
 CHECK_ONLY=0
+USE_LOCAL=0
 
 for arg in "$@"; do
   case "$arg" in
@@ -15,8 +16,11 @@ for arg in "$@"; do
     --check)
       CHECK_ONLY=1
       ;;
+    --local)
+      USE_LOCAL=1
+      ;;
     -h|--help)
-      echo "Usage: $0 [--scaffold-missing] [--check]"
+      echo "Usage: $0 [--scaffold-missing] [--check] [--local]"
       exit 0
       ;;
     *)
@@ -25,6 +29,15 @@ for arg in "$@"; do
       ;;
   esac
 done
+
+if [ "$USE_LOCAL" -eq 1 ]; then
+  SRC_ROOT="$REPO_ROOT/local_cartridges/src"
+  OUT_ROOT="$REPO_ROOT/local_cartridges/dist"
+  if [ ! -d "$SRC_ROOT" ]; then
+    echo "No local private cartridges found at '$SRC_ROOT'; skipping."
+    exit 0
+  fi
+fi
 
 mkdir -p "$OUT_ROOT"
 

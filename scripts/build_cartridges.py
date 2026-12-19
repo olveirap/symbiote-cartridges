@@ -38,6 +38,16 @@ def main() -> int:
         help="Generate missing placeholder PNG sprite sheets, icons, backdrops, and WGSL stubs first.",
     )
     parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify deterministic rebuilds without mutating assets.lock.json or output bundles.",
+    )
+    parser.add_argument(
+        "--local",
+        action="store_true",
+        help="Build private untracked cartridges from local_cartridges/src/ into local_cartridges/dist/.",
+    )
+    parser.add_argument(
         "--no-locked",
         action="store_true",
         help="Omit --locked when invoking cargo.",
@@ -46,8 +56,15 @@ def main() -> int:
     locked = not args.no_locked
 
     repo_root = Path(__file__).resolve().parent.parent
-    src_root = repo_root / "cartridges_src"
-    out_root = repo_root / "cartridges"
+    if args.local:
+        src_root = repo_root / "local_cartridges" / "src"
+        out_root = repo_root / "local_cartridges" / "dist"
+        if not src_root.is_dir():
+            print(f"No local private cartridges found at '{src_root}'; skipping.")
+            return 0
+    else:
+        src_root = repo_root / "cartridges_src"
+        out_root = repo_root / "cartridges"
     out_root.mkdir(parents=True, exist_ok=True)
 
     if not src_root.is_dir():
@@ -83,12 +100,21 @@ def main() -> int:
         if args.scaffold_missing:
             run_symcart_tool(repo_root, ["init-assets", str(src_dir)], locked=locked)
 
-        run_symcart_tool(
-            repo_root, ["validate", str(src_dir / "manifest.yaml")], locked=locked
-        )
-        run_symcart_tool(
-            repo_root, ["build", str(src_dir), "-o", str(out_symcart)], locked=locked
-        )
+        if args.check:
+            run_symcart_tool(repo_root, ["validate", str(src_dir)], locked=locked)
+            run_symcart_tool(
+                repo_root,
+                ["build", str(src_dir), "-o", str(out_symcart), "--check"],
+                locked=locked,
+            )
+        else:
+            run_symcart_tool(
+                repo_root, ["validate", str(src_dir / "manifest.yaml")], locked=locked
+            )
+            run_symcart_tool(
+                repo_root, ["build", str(src_dir), "-o", str(out_symcart)], locked=locked
+            )
+            run_symcart_tool(repo_root, ["validate", str(src_dir)], locked=locked)
         run_symcart_tool(repo_root, ["validate", str(out_symcart)], locked=locked)
 
     return 0

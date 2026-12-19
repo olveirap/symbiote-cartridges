@@ -180,9 +180,9 @@ pub fn sqrt_f64(x: f64) -> f64 {
 pub struct EngineCapabilities {
     /// Maximum developmental tier ceiling (e.g., `6` for Tier 6 Apex, `4` for Standard).
     pub max_tier_ceiling: u8,
-    /// True = use DiM/Egg subset charts; False = single global graph.
+    /// True = use roster subset charts; False = single global graph.
     pub enable_egg_rosters: bool,
-    /// True = allow backward De-Digivolution (`DegenerateRevert`) with ABI ceiling gains.
+    /// True = allow backward controlled regression (`DegenerateRevert`) with ABI ceiling gains.
     pub enable_abi_degeneration: bool,
     /// True = track neglected shadow vector for Jogress fusions.
     pub enable_shadow_synthesis: bool,
@@ -1323,7 +1323,7 @@ pub enum EdgeType {
     /// Tier 5->6 Apex synthesis (e.g., `stage_5_a` or `stage_5_b` -> `stage_6_apex`).
     #[serde(alias = "Ultra_Jogress")]
     UltraJogress,
-    /// Controlled backward De-Digivolution converting a percentage of current stats into permanent `aptitude_ceiling` (ABI).
+    /// Controlled backward regression converting a percentage of current stats into permanent `aptitude_ceiling` (ABI).
     #[serde(alias = "Degenerate_Revert")]
     DegenerateRevert,
 }
@@ -2497,9 +2497,9 @@ pub fn compute_target_element_resonance_for_keys(
 }
 
 /// Computes the permanent `aptitude_ceiling` (ABI) gain granted during a `DegenerateRevert`
-/// (De-Digivolution) transition:
+/// transition:
 /// $$\Delta \text{ABI} = \text{base\_aptitude\_gain} + \text{TotalStats} \times \text{aptitude\_inheritance\_rate}$$
-pub fn calculate_de_digivolution_abi_gain(
+pub fn calculate_regression_abi_gain(
     state: &impl CartridgeEvalState,
     from_species: &Species,
     from_tier_def: Option<&TierDefinition>,
@@ -2561,7 +2561,7 @@ fn score_single_edge_with_sanctuary(
         + (weights.unseen_dex_bonus * novelty_bonus);
 
     let abi_gain_on_transition = if edge.edge_type == EdgeType::DegenerateRevert {
-        calculate_de_digivolution_abi_gain(state, from_species, from_tier_def)
+        calculate_regression_abi_gain(state, from_species, from_tier_def)
     } else {
         target_species.base_aptitude_gain
     };
@@ -2591,7 +2591,7 @@ fn score_single_edge_with_sanctuary(
 /// Evaluates `MandatoryGates` + `QuotaBucket` pools, enforces `EngineCapabilities` flags
 /// (`enable_abi_degeneration`, `enable_shadow_synthesis`, `max_tier_ceiling`), ranks qualifying
 /// outbound edges by the 4-factor `TieBreakerWeights` formula, and computes permanent
-/// De-Digivolution `aptitude_ceiling` (ABI) gains.
+/// controlled regression `aptitude_ceiling` (ABI) gains.
 pub fn resolve_best_edge(
     state: &impl CartridgeEvalState,
     cartridge: &ManifestationCartridge,

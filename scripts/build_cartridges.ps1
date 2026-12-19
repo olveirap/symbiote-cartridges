@@ -1,12 +1,22 @@
 param(
     [switch]$ScaffoldMissing,
-    [switch]$Check
+    [switch]$Check,
+    [switch]$Local
 )
 
 $ErrorActionPreference = "Stop"
 $RepoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
-$SrcRoot = Join-Path $RepoRoot "cartridges_src"
-$OutRoot = Join-Path $RepoRoot "cartridges"
+if ($Local) {
+    $SrcRoot = Join-Path $RepoRoot "local_cartridges\src"
+    $OutRoot = Join-Path $RepoRoot "local_cartridges\dist"
+    if (-not (Test-Path $SrcRoot)) {
+        Write-Output "No local private cartridges found at '$SrcRoot'; skipping."
+        exit 0
+    }
+} else {
+    $SrcRoot = Join-Path $RepoRoot "cartridges_src"
+    $OutRoot = Join-Path $RepoRoot "cartridges"
+}
 
 if (-not (Test-Path $OutRoot)) {
     New-Item -ItemType Directory -Path $OutRoot | Out-Null

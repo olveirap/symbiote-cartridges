@@ -27,8 +27,17 @@ fn temp_dir(label: &str) -> std::path::PathBuf {
 #[test]
 fn real_cartridges_validate_and_match_deterministic_build() {
     let root = repo_root();
-    for id in ["digimon_vpet_ref_v3", "fantasy_tactics_guild_v3"] {
-        let src_dir = root.join("cartridges_src").join(id);
+    let src_root = root.join("cartridges_src");
+    let mut ids: Vec<String> = fs::read_dir(&src_root)
+        .expect("read cartridges_src")
+        .filter_map(Result::ok)
+        .filter(|e| e.path().join("manifest.yaml").is_file())
+        .map(|e| e.file_name().to_string_lossy().into_owned())
+        .collect();
+    ids.sort();
+    assert!(!ids.is_empty(), "expected at least one public cartridge");
+    for id in ids {
+        let src_dir = src_root.join(&id);
         let out_file = root.join("cartridges").join(format!("{id}.symcart"));
         let bundle = CartridgeLoader::load_from_symcart(&out_file)
             .unwrap_or_else(|e| panic!("failed to load {id}.symcart: {e:?}"));
@@ -45,8 +54,8 @@ fn real_cartridges_validate_and_match_deterministic_build() {
 fn rebuild_into_temp_archive_is_bit_for_bit_deterministic() {
     let root = repo_root();
     let work = temp_dir("determ");
-    let src_copy = work.join("digimon_vpet_ref_v3");
-    let orig_symcart = root.join("cartridges/digimon_vpet_ref_v3.symcart");
+    let src_copy = work.join("fantasy_tactics_guild_v3");
+    let orig_symcart = root.join("cartridges/fantasy_tactics_guild_v3.symcart");
 
     CartridgeBuilder::unpack_symcart(&orig_symcart, &src_copy).expect("unpack");
     let built_a = work.join("a.symcart");
@@ -70,7 +79,7 @@ fn purity_rejects_disallowed_model_weights_and_stray_files() {
     let work = temp_dir("purity");
     let src_copy = work.join("bad_cart");
     CartridgeBuilder::unpack_symcart(
-        &root.join("cartridges/digimon_vpet_ref_v3.symcart"),
+        &root.join("cartridges/fantasy_tactics_guild_v3.symcart"),
         &src_copy,
     )
     .expect("unpack");
@@ -99,7 +108,7 @@ fn check_detects_tampered_archive_bytes() {
     let src_copy = work.join("cart");
     let out = work.join("cart.symcart");
     CartridgeBuilder::unpack_symcart(
-        &root.join("cartridges/digimon_vpet_ref_v3.symcart"),
+        &root.join("cartridges/fantasy_tactics_guild_v3.symcart"),
         &src_copy,
     )
     .expect("unpack");
