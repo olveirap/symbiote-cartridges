@@ -14,7 +14,7 @@ authors = ["Digital Symbiote Architecture Team"]
 repository = "https://github.com/olveirap/symbiote-cartridges"
 
 [workspace.dependencies]
-symbiote_core = { git = "https://github.com/olveirap/symbiote.git", rev = "fe44d8c6418d9135c261811b7121c3bc655d444e", default-features = false }
+symbiote_core = { git = "https://github.com/olveirap/symbiote.git", rev = "6b2a4368cb26a0eaeb0977c798ba7ec9ba58ac89", default-features = false }
 symcart_abi = { path = "crates/symcart_abi", default-features = false }
 serde = { version = "1.0", default-features = false, features = ["derive", "alloc"] }
 serde_json = { version = "1.0", default-features = false, features = ["alloc"] }
