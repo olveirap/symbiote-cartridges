@@ -2,8 +2,8 @@ use std::collections::BTreeMap;
 use std::fs;
 use std::path::Path;
 
-pub use symbiote_core::CartridgeValidator;
-use symbiote_core::{
+pub use symcart_abi::CartridgeValidator;
+use symcart_abi::{
     AssetLockEntry, AssetManifestLock, CartridgeContractError, CartridgeError,
     CompiledCartridgeBinding, DeclaredAssetKind, ManifestationCartridge, CARTRIDGE_ABI_VERSION,
     MAX_CARTRIDGE_UNCOMPRESSED_BYTES,
@@ -76,8 +76,8 @@ impl CartridgeLoader {
                 .map(|b| b.cartridge);
             }
             let yaml_path = bundle_path.join("cartridge.yaml");
-            let raw_yaml =
-                fs::read_to_string(&yaml_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+            let raw_yaml = fs::read_to_string(&yaml_path)
+                .map_err(|e| CartridgeError::IoError(e.to_string()))?;
             return Self::from_yaml_str(&raw_yaml);
         }
 
@@ -99,7 +99,8 @@ impl CartridgeLoader {
     /// Mounts a compiled self-contained `.symcart` archive into memory and verifies checksums,
     /// SHA-256 digests, ABI v3.1.0 referential integrity, and PNG cell dimensions.
     pub fn load_from_symcart(archive_path: &Path) -> Result<LoadedCartridgeBundle, CartridgeError> {
-        let meta = fs::metadata(archive_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+        let meta =
+            fs::metadata(archive_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
         if meta.len() > MAX_CARTRIDGE_UNCOMPRESSED_BYTES.saturating_add(1_048_576) {
             return Err(CartridgeError::ArchiveSizeExceeded {
                 total_bytes: meta.len(),
@@ -195,8 +196,7 @@ impl CartridgeLoader {
             vfs_files.insert(path, entry.data);
         }
 
-        let (decoded_atlases, _) =
-            verify_bundle_assets(&cartridge, &vfs_files, Some(&asset_lock))?;
+        let (decoded_atlases, _) = verify_bundle_assets(&cartridge, &vfs_files, Some(&asset_lock))?;
 
         Ok(LoadedCartridgeBundle {
             cartridge,
@@ -218,8 +218,8 @@ impl CartridgeLoader {
         options: CartridgeLoadOptions,
     ) -> Result<LoadedCartridgeBundle, CartridgeError> {
         let manifest_path = source_dir.join("manifest.yaml");
-        let raw_yaml =
-            fs::read_to_string(&manifest_path).map_err(|e| CartridgeError::IoError(e.to_string()))?;
+        let raw_yaml = fs::read_to_string(&manifest_path)
+            .map_err(|e| CartridgeError::IoError(e.to_string()))?;
         let cartridge: ManifestationCartridge = serde_yaml::from_str(&raw_yaml)
             .map_err(|e| CartridgeError::YamlParseError(e.to_string()))?;
         let binding = Self::validate_referential_integrity(&cartridge)?;
@@ -227,9 +227,12 @@ impl CartridgeLoader {
         let mut vfs_files = collect_directory_files(source_dir)?;
         let existing_lock: Option<AssetManifestLock> = if !options.allow_procedural_fallback {
             if let Some(lock_bytes) = vfs_files.get("assets.lock.json") {
-                let parsed: AssetManifestLock = serde_json::from_slice(lock_bytes).map_err(|e| {
-                    CartridgeError::InvalidAssetLock(format!("Failed parsing assets.lock.json: {e}"))
-                })?;
+                let parsed: AssetManifestLock =
+                    serde_json::from_slice(lock_bytes).map_err(|e| {
+                        CartridgeError::InvalidAssetLock(format!(
+                            "Failed parsing assets.lock.json: {e}"
+                        ))
+                    })?;
                 if parsed.total_uncompressed_bytes > MAX_CARTRIDGE_UNCOMPRESSED_BYTES {
                     return Err(CartridgeError::ArchiveSizeExceeded {
                         total_bytes: parsed.total_uncompressed_bytes,
@@ -332,9 +335,7 @@ pub(crate) fn verify_bundle_assets(
         match asset_ref.kind {
             DeclaredAssetKind::EntityAtlas | DeclaredAssetKind::EquipmentOverlay => {
                 let sp_id = asset_ref.species_id.as_deref().ok_or_else(|| {
-                    CartridgeError::InvalidArchive(format!(
-                        "Missing species_id for atlas '{norm}'"
-                    ))
+                    CartridgeError::InvalidArchive(format!("Missing species_id for atlas '{norm}'"))
                 })?;
                 let species = cartridge.species_registry.get(sp_id).ok_or_else(|| {
                     CartridgeError::InvalidArchive(format!(
@@ -343,9 +344,7 @@ pub(crate) fn verify_bundle_assets(
                 })?;
                 let decoded = validate_atlas_png_bytes(bytes, &species.atlas_descriptor, &norm)?;
                 if let Some(lock) = asset_lock {
-                    if let Some(Some((lw, lh))) =
-                        lock.entries.get(&norm).map(|e| e.dimensions_px)
-                    {
+                    if let Some(Some((lw, lh))) = lock.entries.get(&norm).map(|e| e.dimensions_px) {
                         if (lw as u32, lh as u32) != (decoded.width, decoded.height) {
                             return Err(CartridgeError::InvalidAtlasDimensions {
                                 path: norm,
@@ -365,9 +364,7 @@ pub(crate) fn verify_bundle_assets(
             DeclaredAssetKind::Icon | DeclaredAssetKind::Backdrop => {
                 let decoded = decode_png_rgba8(bytes, &norm)?;
                 if let Some(lock) = asset_lock {
-                    if let Some(Some((lw, lh))) =
-                        lock.entries.get(&norm).map(|e| e.dimensions_px)
-                    {
+                    if let Some(Some((lw, lh))) = lock.entries.get(&norm).map(|e| e.dimensions_px) {
                         if (lw as u32, lh as u32) != (decoded.width, decoded.height) {
                             return Err(CartridgeError::InvalidAssetLock(format!(
                                 "PNG '{norm}' dimensions {}x{} do not match lock {lw}x{lh}",

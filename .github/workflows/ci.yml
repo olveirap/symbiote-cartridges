@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - develop
+      - main
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUSTFLAGS: "-D warnings"
+
+jobs:
+  lint-and-abi:
+    name: Lint & no_std ABI (Ubuntu)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+      - name: Check no_std symcart_abi crate
+        run: cargo check -p symcart_abi --no-default-features
+      - name: Run Clippy across workspace
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+  test-and-validate:
+    name: Test & Validate Cartridges (${{ matrix.os }})
+    needs: lint-and-abi
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+          - macos-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Run workspace tests
+        run: cargo test --workspace --locked
+      - name: Build & verify deterministic .symcart bundles (Unix)
+        if: runner.os != 'Windows'
+        run: ./scripts/build_cartridges.sh --check
+      - name: Build & verify deterministic .symcart bundles (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./scripts/build_cartridges.ps1 -Check
+      - name: Verify zero drift in cartridges/ and cartridges_src/
+        run: git diff --exit-code cartridges/ cartridges_src/

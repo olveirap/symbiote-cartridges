@@ -1,0 +1,18 @@
+[package]
+name = "symcart_abi"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description = "Pure #![no_std] declarative Cartridge ABI v3.1.0 contract types and read-only evaluation traits."
+
+[features]
+default = ["std"]
+std = ["symbiote_core/std", "serde/std", "uuid/std"]
+
+[dependencies]
+symbiote_core = { workspace = true }
+serde = { workspace = true }
+uuid = { workspace = true }

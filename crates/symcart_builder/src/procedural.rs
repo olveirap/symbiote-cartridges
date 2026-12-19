@@ -1,7 +1,7 @@
 use std::io::Cursor;
 
 use sha2::{Digest, Sha256};
-use symbiote_core::{AtlasDescriptor, CartridgeError, Species};
+use symcart_abi::{AtlasDescriptor, CartridgeError, Species};
 
 /// Decoded 8-bit-per-channel RGBA pixel buffer for an atlas, overlay, icon, or backdrop.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -51,14 +51,14 @@ pub fn decode_png_rgba8(bytes: &[u8], path: &str) -> Result<RgbaSpriteBuffer, Ca
         png::ColorType::Rgba => slice.to_vec(),
         png::ColorType::Rgb => {
             let mut out = Vec::with_capacity(pixel_count * 4);
-            for chunk in slice.as_chunks::<3>().0 {
+            for chunk in slice.chunks_exact(3) {
                 out.extend_from_slice(&[chunk[0], chunk[1], chunk[2], 255]);
             }
             out
         }
         png::ColorType::GrayscaleAlpha => {
             let mut out = Vec::with_capacity(pixel_count * 4);
-            for chunk in slice.as_chunks::<2>().0 {
+            for chunk in slice.chunks_exact(2) {
                 out.extend_from_slice(&[chunk[0], chunk[0], chunk[0], chunk[1]]);
             }
             out
@@ -313,8 +313,8 @@ impl ProceduralAtlasGenerator {
                 let dx = (x as i32 - half).abs();
                 let dy = (y as i32 - half).abs();
                 let dist = match shape_kind {
-                    0 => dx + dy,            // Diamond
-                    1 => dx.max(dy),         // Rounded square shield
+                    0 => dx + dy,                                            // Diamond
+                    1 => dx.max(dy), // Rounded square shield
                     _ => ((dx * dx + dy * dy) as f32).sqrt().round() as i32, // Medallion
                 };
                 if dist == rad {
@@ -340,9 +340,17 @@ impl ProceduralAtlasGenerator {
         let mut buf = vec![0_u8; (w * h * 4) as usize];
         let lower = name.to_ascii_lowercase();
         let (top_col, bot_col, accent) = if lower.contains("cradle") {
-            ([18_u8, 24, 34, 255], [28, 38, 52, 255], [120, 175, 225, 255])
+            (
+                [18_u8, 24, 34, 255],
+                [28, 38, 52, 255],
+                [120, 175, 225, 255],
+            )
         } else if lower.contains("sanctuary") {
-            ([20_u8, 36, 44, 255], [34, 62, 68, 255], [240, 225, 145, 255])
+            (
+                [20_u8, 36, 44, 255],
+                [34, 62, 68, 255],
+                [240, 225, 145, 255],
+            )
         } else {
             ([22_u8, 18, 30, 255], [46, 28, 26, 255], [245, 145, 55, 255])
         };
@@ -448,7 +456,12 @@ fn draw_species_cell(
                 3 => 1,
                 _ => 0,
             };
-            (0, dy, brighten(base_color, 12), if step % 6 == 5 { 1 } else { 0 })
+            (
+                0,
+                dy,
+                brighten(base_color, 12),
+                if step % 6 == 5 { 1 } else { 0 },
+            )
         }
         CellPhase::Strain(step) => {
             let dx = if step % 2 == 0 { -1 } else { 1 };
@@ -507,19 +520,21 @@ fn draw_species_cell(
             let inside = match tier {
                 0 => (dx * dx * 4) + (dy * dy * 3) <= (radius * radius * 3), // Egg
                 1 => (dx * dx) + (dy * dy) <= (radius - 1) * (radius - 1),   // Hatchling
-                2 => dx.abs() + dy.abs() <= radius,                           // Rookie Diamond
+                2 => dx.abs() + dy.abs() <= radius,                          // Rookie Diamond
                 3 => {
                     // Triangle champion
                     let h_span = ((dy + radius) * 2) / 3 + 1;
                     dy >= -radius && dy <= radius / 2 + 2 && dx.abs() <= h_span
                 }
                 4 => dx.abs().max(dy.abs()) < radius, // Ultimate Box/Shield
-                5 => (dx * dx + dy * dy <= radius * radius) && (dx.abs() < radius || dy.abs() < radius),
+                5 => {
+                    (dx * dx + dy * dy <= radius * radius)
+                        && (dx.abs() < radius || dy.abs() < radius)
+                }
                 _ => {
                     // Tier 6 Quad-Party / Halo Apex
                     let d2 = dx * dx + dy * dy;
-                    d2 <= radius * radius
-                        || ((dx.abs() - (radius - 1)).abs() <= 3 && dy.abs() <= 4)
+                    d2 <= radius * radius || ((dx.abs() - (radius - 1)).abs() <= 3 && dy.abs() <= 4)
                 }
             };
             if inside {
@@ -622,7 +637,9 @@ fn brighten(c: [u8; 4], delta: u8) -> [u8; 4] {
 
 #[inline]
 fn lerp_u8(a: u8, b: u8, t: f32) -> u8 {
-    ((a as f32) * (1.0 - t) + (b as f32) * t).round().clamp(0.0, 255.0) as u8
+    ((a as f32) * (1.0 - t) + (b as f32) * t)
+        .round()
+        .clamp(0.0, 255.0) as u8
 }
 
 #[inline]
